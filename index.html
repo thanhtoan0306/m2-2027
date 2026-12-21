@@ -430,6 +430,196 @@
     }
     .btn-primary:hover { opacity: 0.92; }
 
+    /* Weekly Timeline 2027 */
+    .countdown-banner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      padding: 16px 20px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, var(--accent-soft), var(--gold-soft));
+      border: 1px solid var(--border);
+    }
+    .countdown-num {
+      font-size: 28px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--accent);
+      font-variant-numeric: tabular-nums;
+      line-height: 1.1;
+    }
+    .week-progress {
+      width: 100%;
+      height: 8px;
+      background: var(--surface);
+      border-radius: 999px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+    }
+    .week-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #ef4444, #f97316, #eab308, #10b981, #06b6d4, #3b82f6, #a855f7);
+      border-radius: 999px;
+      transition: width 0.3s ease;
+    }
+    /* Horizontal Weekly Milestone Strip */
+    .milestone-strip {
+      width: 100%;
+      position: relative;
+      display: grid;
+      grid-template-columns: repeat(8, minmax(64px, 1fr));
+      gap: 4px;
+      padding-top: 8px;
+      overflow-x: auto;
+    }
+    .milestone-strip::before {
+      content: "";
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      top: 19px;
+      height: 3px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #ef4444, #f97316, #eab308, #10b981, #06b6d4, #3b82f6, #a855f7, #f59e0b);
+      opacity: 0.35;
+      pointer-events: none;
+    }
+    .ms-node {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 5px;
+      background: transparent;
+      border: none;
+      padding: 4px 2px;
+      cursor: pointer;
+      color: var(--text);
+      font-family: inherit;
+      transition: transform 0.15s ease;
+    }
+    .ms-node:hover { transform: translateY(-2px); }
+    .ms-dot {
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--week-color, var(--accent));
+      border: 3px solid var(--surface);
+      box-shadow: 0 0 0 2px color-mix(in srgb, var(--week-color, var(--accent)) 45%, transparent);
+    }
+    .ms-node.is-current .ms-dot {
+      width: 18px;
+      height: 18px;
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--week-color, var(--accent)) 35%, transparent);
+    }
+    .ms-week {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--week-color, var(--text));
+      line-height: 1;
+    }
+    .ms-date {
+      font-size: 11px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+      line-height: 1;
+    }
+    .tl-item.has-week-color {
+      border-left: 4px solid var(--week-color);
+      background: color-mix(in srgb, var(--week-color) 6%, var(--surface-alt));
+    }
+    .tl-item.is-current {
+      border-color: var(--week-color, var(--accent));
+      border-left-width: 4px;
+      background: color-mix(in srgb, var(--week-color, var(--accent)) 12%, var(--surface));
+      box-shadow: 0 0 0 1px color-mix(in srgb, var(--week-color, var(--accent)) 28%, transparent);
+    }
+    .tl-item.is-final {
+      border-color: var(--week-color, var(--gold));
+      border-left-width: 4px;
+      background: color-mix(in srgb, var(--week-color, var(--gold)) 11%, var(--surface));
+    }
+    .tl-item.is-past {
+      opacity: 0.72;
+    }
+    .tl-dot.has-week-color {
+      background: var(--week-color);
+      box-shadow: 0 0 0 3px color-mix(in srgb, var(--week-color) 30%, transparent);
+    }
+    .tl-dot.is-current {
+      background: var(--week-color, var(--accent));
+      box-shadow: 0 0 0 5px color-mix(in srgb, var(--week-color, var(--accent)) 38%, transparent);
+    }
+    .tl-dot.is-final {
+      background: var(--week-color, var(--gold));
+      box-shadow: 0 0 0 4px color-mix(in srgb, var(--week-color, var(--gold)) 35%, transparent);
+    }
+    .tl-dot.is-past {
+      background: var(--green);
+    }
+    .badge-week {
+      background: color-mix(in srgb, var(--week-color) 16%, transparent);
+      color: var(--week-color);
+      border: 1px solid color-mix(in srgb, var(--week-color) 32%, transparent);
+    }
+    .week-color-dot {
+      display: inline-block;
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--week-color);
+      margin-right: 6px;
+      vertical-align: middle;
+    }
+    .week-date {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+    }
+    .task-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+    }
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 9px;
+      font-size: 14px;
+      color: var(--text);
+      cursor: pointer;
+    }
+    .task-item input[type="checkbox"] {
+      margin-top: 3px;
+      width: 15px;
+      height: 15px;
+      accent-color: var(--week-color, var(--accent));
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+    .task-item.done span {
+      text-decoration: line-through;
+      color: var(--muted);
+    }
+    .milestone-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      margin-top: 10px;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px dashed var(--border);
+      color: var(--muted);
+    }
+
     /* Collapsible Brainstorm */
     details.accordion {
       background: var(--surface);
@@ -494,30 +684,50 @@
       <div class="card">
         <div class="hero">
           <div>
-            <span class="badge badge-red" style="margin-bottom: 10px;">🚀 Tab mặc định · Tết Đinh Mùi 2027</span>
-            <h1>Hello 2027 — Kế hoạch Mùng 2</h1>
-            <p>Không gian chuẩn bị ngân sách, danh sách đóng góp và kịch bản chương trình Họp Mặt Gia Đình Mùng 2 Tết 2027.</p>
+            <span class="badge badge-red" style="margin-bottom: 10px;">🐐 Tab mặc định · Tết Đinh Mùi 2027</span>
+            <h1>Kế hoạch Mùng 2 Tết 2027</h1>
+            <p>Mùng 2 Tết Âm Lịch 2027 rơi vào <strong>Chủ Nhật, 07/02/2027</strong> (Mùng 1 là Thứ Bảy, 06/02/2027).</p>
           </div>
           <button id="go-2026" class="btn btn-primary" type="button">Xem tổng kết 2026 →</button>
         </div>
       </div>
 
-      <div class="grid-3">
+      <div class="grid-2">
         <div class="kpi">
-          <div class="kpi-label">Quỹ dư từ 2026 chuyển sang</div>
-          <div class="kpi-value text-green">1.160.000đ</div>
-          <div class="kpi-sub">Thu 6.500k − Chi 5.340k (Mùng 2/2026)</div>
+          <div class="kpi-label">Đếm ngược đến Mùng 2/2027</div>
+          <div id="kpi-countdown" class="kpi-value text-red">48 ngày</div>
+          <div id="kpi-countdown-sub" class="kpi-sub">Chủ Nhật, 07/02/2027 · 7 tuần</div>
         </div>
         <div class="kpi">
-          <div class="kpi-label">Số hộ tham gia tham chiếu</div>
-          <div class="kpi-value">7 hộ</div>
-          <div class="kpi-sub">Nhà bác 2, 3, 4, 5, 6, 9, 10</div>
+          <div class="kpi-label">Tiến độ checklist 2027</div>
+          <div id="kpi-tasks" class="kpi-value text-gold">0 / 18</div>
+          <div class="kpi-sub">Tích chọn trực tiếp bên dưới (lưu tự động)</div>
         </div>
-        <div class="kpi">
-          <div class="kpi-label">Trạng thái kế hoạch 2027</div>
-          <div class="kpi-value text-gold">Sẵn sàng</div>
-          <div class="kpi-sub">Đang chờ chốt hạng mục &amp; ngân sách mới</div>
+      </div>
+
+      <!-- Weekly Timeline to Mùng 2 Tết 2027 -->
+      <div class="card stack" style="gap: 18px;">
+        <div class="section-head" style="margin-bottom: 0;">
+          <h2>🗓️ Timeline 7 tuần đến Mùng 2 Âm Lịch 2027</h2>
+          <span class="badge badge-gold">21/12/2026 → 07/02/2027</span>
         </div>
+
+        <div class="countdown-banner">
+          <div>
+            <div style="font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em;">Mốc đích · Mùng 2 Tết Đinh Mùi</div>
+            <div id="banner-days" class="countdown-num">Còn 48 ngày (7 tuần)</div>
+          </div>
+          <div style="text-align: right;">
+            <div id="banner-today" style="font-size: 13px; font-weight: 600;">Hôm nay: 21/12/2026</div>
+            <div style="font-size: 12px; color: var(--muted);">Giao thừa 05/02 · Mùng 1: 06/02 · Mùng 2: 07/02</div>
+          </div>
+          <div class="week-progress" aria-label="Tiến độ thời gian đến Mùng 2">
+            <div id="time-progress-fill" class="week-progress-fill" style="width: 4%;"></div>
+          </div>
+          <div id="milestone-strip" class="milestone-strip" aria-label="Các cột mốc đầu tuần"></div>
+        </div>
+
+        <div id="timeline-2027" class="timeline"></div>
       </div>
     </section>
 
@@ -927,6 +1137,258 @@
         copyBtn.textContent = '⚠️ Không copy được';
       }
     });
+
+    // ==================== 2027 WEEKLY TIMELINE ====================
+    const weeks2027 = [
+      {
+        week: 1,
+        shortDate: '21/12',
+        color: '#ef4444',
+        label: 'Tuần 1 · Khởi động & Rà soát 2026',
+        range: '21/12/2026 – 27/12/2026',
+        start: '2026-12-21',
+        end: '2026-12-27',
+        remain: 'Còn 7 tuần',
+        milestone: '🎄 Giáng Sinh (24–25/12)',
+        tasks: [
+          { id: 'w1-1', text: 'Rà soát lại báo cáo & kinh nghiệm tổ chức Mùng 2/2026' },
+          { id: 'w1-2', text: 'Lập khung ý tưởng chủ đề Tết Đinh Mùi 2027 (năm con Dê 🐐)' },
+          { id: 'w1-3', text: 'Phân công người đầu mối tổ chức, thủ quỹ & MC' }
+        ]
+      },
+      {
+        week: 2,
+        shortDate: '28/12',
+        color: '#f97316',
+        label: 'Tuần 2 · Chốt danh sách hộ & Mức quỹ',
+        range: '28/12/2026 – 03/01/2027',
+        start: '2026-12-28',
+        end: '2027-01-03',
+        remain: 'Còn 6 tuần',
+        milestone: '🎆 Tết Dương Lịch (01/01/2027)',
+        tasks: [
+          { id: 'w2-1', text: 'Chốt danh sách các hộ tham dự (7 hộ + khách mời phát sinh)' },
+          { id: 'w2-2', text: 'Thống nhất dự toán sơ bộ & mức đóng góp gợi ý (tự nguyện)' }
+        ]
+      },
+      {
+        week: 3,
+        shortDate: '04/01',
+        color: '#eab308',
+        label: 'Tuần 3 · Mở quỹ & Gửi thông báo group',
+        range: '04/01/2027 – 10/01/2027',
+        start: '2027-01-04',
+        end: '2027-01-10',
+        remain: 'Còn 5 tuần',
+        milestone: '📢 Phát động quỹ gia đình',
+        tasks: [
+          { id: 'w3-1', text: 'Cập nhật văn mẫu thông báo đóng quỹ Tết Đinh Mùi 2027 + mã QR' },
+          { id: 'w3-2', text: 'Gửi thông báo vào group gia đình & bắt đầu cập nhật bảng thu' }
+        ]
+      },
+      {
+        week: 4,
+        shortDate: '11/01',
+        color: '#10b981',
+        label: 'Tuần 4 · Chốt kịch bản, trò chơi & giải thưởng',
+        range: '11/01/2027 – 17/01/2027',
+        start: '2027-01-11',
+        end: '2027-01-17',
+        remain: 'Còn 4 tuần',
+        milestone: '🎭 Chốt concept Cosplay / Trò chơi',
+        tasks: [
+          { id: 'w4-1', text: 'Chốt minigame cho người lớn & trẻ con (đố vui, bốc thăm, cosplay)' },
+          { id: 'w4-2', text: 'Chốt danh sách quà vinh danh / linh vật Đinh Mùi & cơ cấu giải' }
+        ]
+      },
+      {
+        week: 5,
+        shortDate: '18/01',
+        color: '#06b6d4',
+        label: 'Tuần 5 · Đặt mua sớm quà & đồ trang trí',
+        range: '18/01/2027 – 24/01/2027',
+        start: '2027-01-18',
+        end: '2027-01-24',
+        remain: 'Còn 3 tuần',
+        milestone: '📦 Hạn chót đặt hàng online trước cao điểm ship Tết',
+        tasks: [
+          { id: 'w5-1', text: 'Đặt quà vinh danh, đạo cụ trò chơi & phụ kiện trang trí' },
+          { id: 'w5-2', text: 'Chốt phương án pháo hoa (nếu có) & kiểm tra loa/karaoke' }
+        ]
+      },
+      {
+        week: 6,
+        shortDate: '25/01',
+        color: '#3b82f6',
+        label: 'Tuần 6 · Chốt thực đơn, bia đá & tổng hợp quỹ',
+        range: '25/01/2027 – 31/01/2027',
+        start: '2027-01-25',
+        end: '2027-01-31',
+        remain: 'Còn 2 tuần',
+        milestone: '🐟 Ông Công Ông Táo (Thứ Bảy, 30/01/2027 – 23 tháng Chạp)',
+        tasks: [
+          { id: 'w6-1', text: 'Tổng kết số tiền quỹ đã thu & chốt ngân sách từng hạng mục' },
+          { id: 'w6-2', text: 'Chốt thực đơn món chính + mồi tăng sau, đặt bia & đá lạnh' },
+          { id: 'w6-3', text: 'Chốt kịch bản MC chi tiết & phân công hậu cần bàn ghế' }
+        ]
+      },
+      {
+        week: 7,
+        shortDate: '01/02',
+        color: '#a855f7',
+        label: 'Tuần 7 · Tuần Tết Đinh Mùi — Về đích Mùng 2 🎉',
+        range: '01/02/2027 – 07/02/2027',
+        start: '2027-02-01',
+        end: '2027-02-07',
+        remain: 'Tuần lễ Tết',
+        isFinal: true,
+        milestone: '🧧 05/02 Giao thừa (29 Chạp) · 06/02 Mùng 1 · 07/02 MÙNG 2 TẾT',
+        tasks: [
+          { id: 'w7-1', text: '25–28 Chạp (01–04/02): Nhận đủ quà, bia, đồ trang trí & rà soát lần cuối' },
+          { id: 'w7-2', text: 'Mùng 1 (06/02): Nhắn giờ tập trung & địa điểm lên group gia đình' },
+          { id: 'w7-3', text: 'Mùng 2 (Chủ Nhật 07/02): Trang trí, đón khách & khai tiệc Họp Mặt 2027!' },
+          { id: 'w7-4', text: 'Sau tiệc: Tổng kết thu–chi thực tế & lưu hồ sơ sang 2028' }
+        ]
+      }
+    ];
+
+    const STORAGE_KEY = 'm2_2027_checklist_v1';
+    let savedChecks = {};
+    try {
+      savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}');
+    } catch { savedChecks = {}; }
+
+    function saveChecks() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks)); } catch {}
+    }
+
+    function updateTaskStats() {
+      const total = weeks2027.reduce((sum, w) => sum + w.tasks.length, 0);
+      const done = weeks2027.reduce((sum, w) => sum + w.tasks.filter((t) => savedChecks[t.id]).length, 0);
+      document.getElementById('kpi-tasks').textContent = `${done} / ${total}`;
+    }
+
+    function renderTimeline2027() {
+      const container = document.getElementById('timeline-2027');
+      const now = new Date();
+      const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+      const startDate = new Date(2026, 11, 21); // 21/12/2026
+      const targetDate = new Date(2027, 1, 7);  // 07/02/2027 (Mùng 2 Tết Đinh Mùi)
+
+      const msPerDay = 86400000;
+      const daysLeft = Math.max(0, Math.ceil((targetDate - todayMidnight) / msPerDay));
+      const weeksLeft = Math.ceil(daysLeft / 7);
+      const totalSpan = Math.max(1, (targetDate - startDate) / msPerDay);
+      const elapsed = Math.min(totalSpan, Math.max(0, (todayMidnight - startDate) / msPerDay));
+      const pct = Math.max(4, Math.min(100, Math.round((elapsed / totalSpan) * 100)));
+
+      const dStr = `${String(now.getDate()).padStart(2, '0')}/${String(now.getMonth() + 1).padStart(2, '0')}/${now.getFullYear()}`;
+      document.getElementById('kpi-countdown').textContent = daysLeft === 0 ? 'Hôm nay! 🎉' : `${daysLeft} ngày`;
+      document.getElementById('kpi-countdown-sub').textContent = `Chủ Nhật, 07/02/2027 · ~${weeksLeft} tuần`;
+      document.getElementById('banner-days').textContent = daysLeft === 0 ? 'Chúc Mừng Mùng 2 Tết Đinh Mùi 2027! 🧧' : `Còn ${daysLeft} ngày (${weeksLeft} tuần)`;
+      document.getElementById('banner-today').textContent = `Hôm nay: ${dStr}`;
+      document.getElementById('time-progress-fill').style.width = `${pct}%`;
+
+      const strip = document.getElementById('milestone-strip');
+      strip.innerHTML = '';
+      container.innerHTML = '';
+
+      weeks2027.forEach((w) => {
+        const wStart = new Date(`${w.start}T00:00:00`);
+        const wEnd = new Date(`${w.end}T23:59:59`);
+        const isCurrent = todayMidnight >= wStart && todayMidnight <= wEnd;
+        const isPast = todayMidnight > wEnd;
+
+        // Top horizontal milestone dot
+        const node = document.createElement('button');
+        node.type = 'button';
+        node.className = 'ms-node' + (isCurrent ? ' is-current' : '');
+        node.style.setProperty('--week-color', w.color);
+        node.title = `${w.label} (${w.range})`;
+        node.innerHTML = `
+          <span class="ms-dot"></span>
+          <span class="ms-week">Tuần ${w.week}</span>
+          <span class="ms-date">${w.shortDate}</span>
+        `;
+        node.addEventListener('click', () => {
+          const targetEl = document.getElementById(`week-card-${w.week}`);
+          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        });
+        strip.appendChild(node);
+
+        // Vertical weekly card with matching color
+        const item = document.createElement('div');
+        item.id = `week-card-${w.week}`;
+        item.style.setProperty('--week-color', w.color);
+        item.className = 'tl-item has-week-color' + (isCurrent ? ' is-current' : '') + (w.isFinal ? ' is-final' : '') + (isPast ? ' is-past' : '');
+
+        const statusBadge = isCurrent
+          ? '<span class="badge badge-week">📍 Tuần hiện tại</span>'
+          : isPast
+            ? '<span class="badge badge-green">✓ Đã qua</span>'
+            : w.isFinal
+              ? '<span class="badge badge-week">🧧 Mùng 2 Tết</span>'
+              : `<span class="badge badge-week">${w.remain}</span>`;
+
+        const dotClass = 'tl-dot has-week-color' + (isCurrent ? ' is-current' : '') + (w.isFinal ? ' is-final' : '') + (isPast ? ' is-past' : '');
+
+        item.innerHTML = `
+          <span class="${dotClass}"></span>
+          <div class="tl-head">
+            <div>
+              <div class="tl-title"><span class="week-color-dot"></span>${w.label}</div>
+              <div class="week-date">Đầu tuần: ${w.shortDate} · ${w.range}</div>
+            </div>
+            ${statusBadge}
+          </div>
+          <ul class="task-list">
+            ${w.tasks.map((t) => {
+              const checked = !!savedChecks[t.id];
+              return `
+                <li>
+                  <label class="task-item${checked ? ' done' : ''}">
+                    <input type="checkbox" data-task-id="${t.id}" ${checked ? 'checked' : ''} />
+                    <span>${t.text}</span>
+                  </label>
+                </li>`;
+            }).join('')}
+          </ul>
+          <div class="milestone-chip">${w.milestone}</div>
+        `;
+        container.appendChild(item);
+      });
+
+      // Final Mùng 2 Tết marker on the horizontal strip
+      const finalNode = document.createElement('button');
+      finalNode.type = 'button';
+      finalNode.className = 'ms-node';
+      finalNode.style.setProperty('--week-color', '#f59e0b');
+      finalNode.title = 'Mùng 2 Tết Đinh Mùi (Chủ Nhật, 07/02/2027)';
+      finalNode.innerHTML = `
+        <span class="ms-dot"></span>
+        <span class="ms-week">Mùng 2</span>
+        <span class="ms-date">07/02</span>
+      `;
+      finalNode.addEventListener('click', () => {
+        const targetEl = document.getElementById('week-card-7');
+        if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+      strip.appendChild(finalNode);
+
+      container.querySelectorAll('input[type="checkbox"]').forEach((cb) => {
+        cb.addEventListener('change', (e) => {
+          const id = e.target.dataset.taskId;
+          savedChecks[id] = e.target.checked;
+          e.target.closest('label').classList.toggle('done', e.target.checked);
+          saveChecks();
+          updateTaskStats();
+        });
+      });
+
+      updateTaskStats();
+    }
+
+    renderTimeline2027();
 
     // Default 2027, unless URL hash explicitly asks for #2026 or a #sec-* anchor
     const initialHash = window.location.hash;
