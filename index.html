@@ -530,6 +530,10 @@
     .ms-node.is-current .ms-dot {
       box-shadow: 0 0 0 4px color-mix(in srgb, var(--week-color, var(--accent)) 35%, transparent);
     }
+    .ms-node.is-past {
+      --week-color: #94a3b8 !important;
+      opacity: 0.78;
+    }
     .ms-week {
       font-size: 11px;
       font-weight: 700;
@@ -558,7 +562,51 @@
       background: color-mix(in srgb, var(--week-color, var(--gold)) 11%, var(--surface));
     }
     .tl-item.is-past {
-      opacity: 0.72;
+      --week-color: #94a3b8 !important;
+      background: var(--surface-alt);
+      border-color: var(--border);
+      border-left: 4px solid #94a3b8;
+      opacity: 0.9;
+    }
+    .tl-item.is-past .tl-title {
+      color: var(--muted);
+    }
+    .tl-item.is-past.is-collapsed {
+      padding: 12px 16px;
+    }
+    .tl-item.is-past.is-collapsed .tl-head {
+      margin-bottom: 0;
+    }
+    .tl-item.is-past.is-collapsed .tl-body {
+      display: none;
+    }
+    .tl-item.is-past.is-collapsed .tl-dot {
+      top: 15px;
+    }
+    .tl-item.is-past .tl-head {
+      cursor: pointer;
+      user-select: none;
+    }
+    .tl-head-right {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+    .tl-chevron {
+      width: 24px;
+      height: 24px;
+      border-radius: 6px;
+      display: inline-grid;
+      place-items: center;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      transition: transform 0.2s ease, color 0.15s ease;
+    }
+    .tl-item.is-past:not(.is-collapsed) .tl-chevron {
+      transform: rotate(180deg);
+      color: var(--text);
     }
     .tl-dot.has-week-color {
       left: -30px;
@@ -574,7 +622,13 @@
       box-shadow: 0 0 0 4px color-mix(in srgb, var(--week-color, var(--gold)) 35%, transparent);
     }
     .tl-dot.is-past {
-      background: var(--green);
+      background: #94a3b8;
+      box-shadow: 0 0 0 3px rgba(148, 163, 184, 0.28);
+    }
+    .badge-past {
+      background: rgba(148, 163, 184, 0.16);
+      color: #64748b;
+      border: 1px solid rgba(148, 163, 184, 0.32);
     }
     .badge-week {
       background: color-mix(in srgb, var(--week-color) 16%, transparent);
@@ -1892,7 +1946,11 @@
 
     function renderTimeline2027() {
       const container = document.getElementById('timeline-2027');
-      const now = new Date();
+      const params = new URLSearchParams(window.location.search);
+      const mockDateStr = params.get('date');
+      const now = mockDateStr && /^\d{4}-\d{2}-\d{2}$/.test(mockDateStr)
+        ? new Date(`${mockDateStr}T12:00:00`)
+        : new Date();
       const todayMidnight = new Date(now.getFullYear(), now.getMonth(), now.getDate());
       const startDate = new Date(2026, 11, 21); // 21/12/2026
       const targetDate = new Date(2027, 1, 7);  // 07/02/2027 (Mùng 2 Tết Đinh Mùi)
@@ -1926,8 +1984,8 @@
         // Top horizontal milestone dot
         const node = document.createElement('button');
         node.type = 'button';
-        node.className = 'ms-node' + (isCurrent ? ' is-current' : '');
-        node.style.setProperty('--week-color', w.color);
+        node.className = 'ms-node' + (isCurrent ? ' is-current' : '') + (isPast ? ' is-past' : '');
+        node.style.setProperty('--week-color', isPast ? '#94a3b8' : w.color);
         node.title = `${w.label} (${w.range})`;
         node.innerHTML = `
           <span class="ms-dot"></span>
@@ -1936,49 +1994,87 @@
         `;
         node.addEventListener('click', () => {
           const targetEl = document.getElementById(`week-card-${w.week}`);
-          if (targetEl) targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          if (targetEl) {
+            if (targetEl.classList.contains('is-collapsed')) {
+              targetEl.classList.remove('is-collapsed');
+              const head = targetEl.querySelector('.tl-head');
+              if (head) head.setAttribute('aria-expanded', 'true');
+            }
+            targetEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
         });
         strip.appendChild(node);
 
-        // Vertical weekly card with matching color
+        // Vertical weekly card with matching color (past weeks collapsed into 1 grey line with chevron)
         const item = document.createElement('div');
         item.id = `week-card-${w.week}`;
-        item.style.setProperty('--week-color', w.color);
-        item.className = 'tl-item has-week-color' + (isCurrent ? ' is-current' : '') + (w.isFinal ? ' is-final' : '') + (isPast ? ' is-past' : '');
+        item.style.setProperty('--week-color', isPast ? '#94a3b8' : w.color);
+        item.className = 'tl-item has-week-color'
+          + (isCurrent ? ' is-current' : '')
+          + (w.isFinal && !isPast ? ' is-final' : '')
+          + (isPast ? ' is-past is-collapsed' : '');
 
         const statusBadge = isCurrent
           ? '<span class="badge badge-week">📍 Tuần hiện tại</span>'
           : isPast
-            ? '<span class="badge badge-green">✓ Đã qua</span>'
+            ? '<span class="badge badge-past">✓ Đã qua</span>'
             : w.isFinal
               ? '<span class="badge badge-week">🧧 Mùng 2 Tết</span>'
               : `<span class="badge badge-week">${w.remain}</span>`;
 
-        const dotClass = 'tl-dot has-week-color' + (isCurrent ? ' is-current' : '') + (w.isFinal ? ' is-final' : '') + (isPast ? ' is-past' : '');
+        const chevronHtml = isPast
+          ? '<span class="tl-chevron" aria-hidden="true"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>'
+          : '';
+
+        const dotClass = 'tl-dot has-week-color'
+          + (isCurrent ? ' is-current' : '')
+          + (w.isFinal && !isPast ? ' is-final' : '')
+          + (isPast ? ' is-past' : '');
 
         item.innerHTML = `
           <span class="${dotClass}"></span>
-          <div class="tl-head">
-            <div>
-              <div class="tl-title"><span class="week-color-dot"></span>${w.label}</div>
-              <div class="week-date">Đầu tuần: ${w.shortDate} · ${w.range}</div>
+          <div class="tl-head"${isPast ? ' role="button" tabindex="0" aria-expanded="false"' : ''}>
+            <div style="min-width: 0;">
+              <div class="tl-title"><span class="week-color-dot"></span>${w.label}${isPast ? ` <span class="week-date">(${w.range})</span>` : ''}</div>
+              ${isPast ? '' : `<div class="week-date">Đầu tuần: ${w.shortDate} · ${w.range}</div>`}
             </div>
-            ${statusBadge}
+            <div class="tl-head-right">
+              ${statusBadge}
+              ${chevronHtml}
+            </div>
           </div>
-          <ul class="task-list">
-            ${w.tasks.map((t) => {
-              const checked = !!savedChecks[t.id];
-              return `
-                <li>
-                  <label class="task-item${checked ? ' done' : ''}">
-                    <input type="checkbox" data-task-id="${t.id}" ${checked ? 'checked' : ''} />
-                    <span>${t.text}</span>
-                  </label>
-                </li>`;
-            }).join('')}
-          </ul>
-          <div class="milestone-chip">${w.milestone}</div>
+          <div class="tl-body">
+            <ul class="task-list">
+              ${w.tasks.map((t) => {
+                const checked = !!savedChecks[t.id];
+                return `
+                  <li>
+                    <label class="task-item${checked ? ' done' : ''}">
+                      <input type="checkbox" data-task-id="${t.id}" ${checked ? 'checked' : ''} />
+                      <span>${t.text}</span>
+                    </label>
+                  </li>`;
+              }).join('')}
+            </ul>
+            <div class="milestone-chip">${w.milestone}</div>
+          </div>
         `;
+
+        if (isPast) {
+          const headEl = item.querySelector('.tl-head');
+          const togglePast = () => {
+            const collapsed = item.classList.toggle('is-collapsed');
+            headEl.setAttribute('aria-expanded', String(!collapsed));
+          };
+          headEl.addEventListener('click', togglePast);
+          headEl.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              togglePast();
+            }
+          });
+        }
+
         container.appendChild(item);
       });
 
