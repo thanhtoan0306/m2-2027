@@ -3,61 +3,76 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Hello — m2-2027</title>
+  <title>Mùng 2 Gia Đình — 2027 &amp; 2026</title>
   <style>
     :root {
       color-scheme: light dark;
-      --bg: #0f172a;
-      --card: #1e293b;
-      --surface: #0f172a;
-      --border: rgba(148, 163, 184, 0.22);
-      --text: #f8fafc;
-      --muted: #94a3b8;
-      --primary: #38bdf8;
-      --primary-text: #0f172a;
-      --success: #34d399;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #dc2626;
+      --accent-soft: rgba(220, 38, 38, 0.08);
+      --accent-text: #ffffff;
+      --gold: #d97706;
+      --gold-soft: rgba(217, 119, 6, 0.1);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.1);
+      --blue: #0284c7;
+      --blue-soft: rgba(2, 132, 199, 0.1);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
     }
-    @media (prefers-color-scheme: light) {
+    @media (prefers-color-scheme: dark) {
       :root {
-        --bg: #f8fafc;
-        --card: #ffffff;
-        --surface: #f1f5f9;
-        --border: rgba(15, 23, 42, 0.12);
-        --text: #0f172a;
-        --muted: #475569;
-        --primary: #0284c7;
-        --primary-text: #ffffff;
-        --success: #059669;
+        --bg: #0b1120;
+        --surface: #111827;
+        --surface-alt: #1e293b;
+        --border: rgba(148, 163, 184, 0.16);
+        --text: #f8fafc;
+        --muted: #94a3b8;
+        --accent: #ef4444;
+        --accent-soft: rgba(239, 68, 68, 0.14);
+        --accent-text: #ffffff;
+        --gold: #f59e0b;
+        --gold-soft: rgba(245, 158, 11, 0.14);
+        --green: #34d399;
+        --green-soft: rgba(52, 211, 153, 0.14);
+        --blue: #38bdf8;
+        --blue-soft: rgba(56, 189, 248, 0.14);
+        --shadow: 0 4px 24px rgba(0, 0, 0, 0.3);
       }
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
       background: var(--bg);
       color: var(--text);
-      min-height: 100vh;
-      display: grid;
-      place-items: center;
-      padding: 24px;
+      line-height: 1.6;
+      font-size: 15px;
+      padding-bottom: 64px;
     }
-    .card {
-      width: 100%;
-      max-width: 520px;
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 24px 28px 28px;
-      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.18);
+
+    /* Top Sticky Navigation */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-bottom: 1px solid var(--border);
     }
-    .header {
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 20px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-bottom: 18px;
-      margin-bottom: 20px;
-      border-bottom: 1px solid var(--border);
     }
     .brand {
       display: flex;
@@ -67,18 +82,30 @@
       font-size: 16px;
       letter-spacing: -0.01em;
     }
-    .wave {
-      display: inline-block;
-      font-size: 26px;
-      transition: transform 0.25s ease;
-      user-select: none;
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      font-size: 18px;
     }
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      display: block;
+      line-height: 1.2;
+    }
+
+    /* Main Year Tabs */
     .tabs {
       display: inline-flex;
       gap: 4px;
       padding: 4px;
-      border-radius: 10px;
-      background: var(--surface);
+      border-radius: 12px;
+      background: var(--surface-alt);
       border: 1px solid var(--border);
     }
     .tab-btn {
@@ -87,193 +114,827 @@
       color: var(--muted);
       font-size: 13px;
       font-weight: 600;
-      padding: 6px 14px;
-      border-radius: 7px;
+      padding: 7px 18px;
+      border-radius: 8px;
       cursor: pointer;
-      transition: background 0.15s ease, color 0.15s ease;
+      transition: all 0.15s ease;
     }
     .tab-btn:hover { color: var(--text); }
     .tab-btn[aria-selected="true"] {
-      background: var(--primary);
-      color: var(--primary-text);
+      background: var(--accent);
+      color: var(--accent-text);
+      box-shadow: 0 2px 8px rgba(220, 38, 38, 0.25);
     }
-    .panel-head {
+
+    /* Container */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 28px 20px 0;
+    }
+    .hidden { display: none !important; }
+
+    /* Cards & Layout */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .stack { display: flex; flex-direction: column; gap: 20px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    @media (max-width: 760px) {
+      .grid-2, .grid-3 { grid-template-columns: 1fr; }
+      .card { padding: 18px; }
+    }
+
+    /* Hero */
+    .hero {
       display: flex;
-      align-items: flex-start;
+      flex-wrap: wrap;
+      align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 8px;
+      gap: 16px;
     }
+    .hero h1 {
+      font-size: clamp(22px, 3vw, 28px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero p {
+      color: var(--muted);
+      font-size: 14px;
+      margin-top: 4px;
+    }
+
+    /* Badges & Pills */
     .badge {
       display: inline-flex;
       align-items: center;
       gap: 6px;
       font-size: 12px;
       font-weight: 600;
-      color: var(--success);
-      border: 1px solid var(--border);
       padding: 4px 10px;
       border-radius: 999px;
       white-space: nowrap;
     }
-    .dot {
-      width: 7px;
-      height: 7px;
-      border-radius: 50%;
-      background: var(--success);
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-red { background: var(--accent-soft); color: var(--accent); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+
+    /* Quick Jump Nav for 2026 */
+    .subnav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
     }
-    h1 {
-      font-size: 28px;
-      line-height: 1.2;
-      letter-spacing: -0.02em;
-    }
-    p {
-      font-size: 14px;
+    .subnav::-webkit-scrollbar { display: none; }
+    .subnav a {
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 600;
       color: var(--muted);
-      line-height: 1.5;
-      margin-bottom: 22px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 7px 14px;
+      border-radius: 999px;
+      white-space: nowrap;
+      transition: all 0.15s ease;
     }
-    .actions {
+    .subnav a:hover {
+      color: var(--text);
+      border-color: var(--accent);
+    }
+
+    /* KPI Cards */
+    .kpi {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .kpi-label {
+      font-size: 12px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    .kpi-value {
+      font-size: 26px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .text-green { color: var(--green); }
+    .text-red { color: var(--accent); }
+    .text-blue { color: var(--blue); }
+    .text-gold { color: var(--gold); }
+
+    /* Section Titles */
+    .section-head {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding-top: 18px;
-      border-top: 1px solid var(--border);
+      gap: 10px;
+      margin-bottom: 16px;
     }
-    .btn-group {
+    .section-head h2 {
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
       display: flex;
+      align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
-    .action-btn {
+
+    /* Tables */
+    .table-wrap { overflow-x: auto; }
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    th, td {
+      padding: 10px 8px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: middle;
+    }
+    th {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--muted);
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+    }
+    td.num, th.num {
+      text-align: right;
+      font-variant-numeric: tabular-nums;
+      white-space: nowrap;
+    }
+    tr:last-child td { border-bottom: none; }
+    tfoot td {
+      font-weight: 700;
+      border-top: 2px solid var(--border);
+      padding-top: 12px;
+    }
+    .note {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Progress Bar */
+    .bar-track {
+      height: 6px;
+      width: 100%;
+      background: var(--surface-alt);
+      border-radius: 999px;
+      overflow: hidden;
+      margin-top: 6px;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+    }
+
+    /* MC Timeline */
+    .timeline {
+      position: relative;
+      padding-left: 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .timeline::before {
+      content: "";
+      position: absolute;
+      left: 7px;
+      top: 8px;
+      bottom: 8px;
+      width: 2px;
+      background: var(--border);
+    }
+    .tl-item {
+      position: relative;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+    }
+    .tl-dot {
+      position: absolute;
+      left: -24px;
+      top: 20px;
+      width: 16px;
+      height: 16px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 3px solid var(--surface);
+    }
+    .tl-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+    .tl-title {
+      font-size: 15px;
+      font-weight: 700;
+    }
+    .sub-block {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+    }
+    .sub-block h4 {
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    blockquote {
+      border-left: 3px solid var(--accent);
+      background: var(--surface);
+      padding: 10px 14px;
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      font-size: 14px;
+      margin: 8px 0 10px;
+      color: var(--text);
+    }
+    ul.clean-list {
+      padding-left: 18px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+    ul.clean-list li { margin-bottom: 4px; }
+    ul.clean-list li strong { color: var(--text); }
+
+    /* Announcement Card */
+    .letter {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--gold);
+      border-radius: 12px;
+      padding: 20px;
+      font-size: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .letter-highlight {
+      background: var(--gold-soft);
+      border-radius: 10px;
+      padding: 10px 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
       border: 1px solid var(--border);
       border-radius: 10px;
-      padding: 9px 14px;
+      padding: 8px 14px;
       font-size: 13px;
       font-weight: 600;
       cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.15s ease;
+      background: var(--surface);
+      color: var(--text);
+      transition: all 0.15s ease;
     }
-    .action-btn:active { transform: scale(0.96); }
+    .btn:hover { border-color: var(--accent); }
     .btn-primary {
-      background: var(--primary);
-      color: var(--primary-text);
+      background: var(--accent);
+      color: var(--accent-text);
       border-color: transparent;
     }
-    .btn-secondary {
-      background: transparent;
-      color: var(--text);
+    .btn-primary:hover { opacity: 0.92; }
+
+    /* Collapsible Brainstorm */
+    details.accordion {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      overflow: hidden;
     }
-    .counter {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      color: var(--muted);
+    details.accordion summary {
+      padding: 18px 24px;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
     }
+    details.accordion summary::-webkit-details-marker { display: none; }
+    details.accordion .accordion-body {
+      padding: 0 24px 24px;
+      border-top: 1px solid var(--border);
+      padding-top: 20px;
+    }
+    .option-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+    }
+    .option-card h4 { font-size: 14px; margin-bottom: 6px; }
+    .doc-link {
+      font-size: 12px;
+      color: var(--blue);
+      text-decoration: none;
+    }
+    .doc-link:hover { text-decoration: underline; }
   </style>
 </head>
 <body>
-  <main class="card">
-    <header class="header">
+  <header class="topbar">
+    <div class="topbar-inner">
       <div class="brand">
-        <span id="wave" class="wave">🚀</span>
-        <span>m2-2027</span>
-      </div>
-      <div class="tabs" role="tablist" aria-label="Chọn năm">
-        <button id="tab-2027" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-content" data-year="2027" type="button">2027</button>
-        <button id="tab-2026" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-content" data-year="2026" type="button">2026</button>
-      </div>
-    </header>
-
-    <section id="panel-content" role="tabpanel" aria-labelledby="tab-2027">
-      <div class="panel-head">
-        <h1 id="greeting">Hello 2027!</h1>
-        <span id="badge" class="badge"><span class="dot"></span>Mặc định</span>
-      </div>
-      <p id="desc">Tab mặc định cho kế hoạch &amp; nội dung năm 2027 của dự án <strong>m2-2027</strong>.</p>
-      <div class="actions">
-        <div class="btn-group">
-          <button id="btn-wave" class="action-btn btn-primary" type="button">Say Hello ✨</button>
-          <button id="btn-lang" class="action-btn btn-secondary" type="button">Đổi lời chào</button>
+        <span class="brand-icon">🧧</span>
+        <div>
+          Mùng 2 Gia Đình
+          <span class="brand-sub">Dự án m2-2027</span>
         </div>
-        <span id="counter" class="counter">0 lượt chào (2027)</span>
       </div>
+
+      <div class="tabs" role="tablist" aria-label="Chọn năm">
+        <button id="tab-2027" class="tab-btn" role="tab" aria-selected="true" aria-controls="panel-2027" data-year="2027" type="button">2027</button>
+        <button id="tab-2026" class="tab-btn" role="tab" aria-selected="false" aria-controls="panel-2026" data-year="2026" type="button">2026</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- ==================== TAB 2027 (DEFAULT) ==================== -->
+    <section id="panel-2027" role="tabpanel" aria-labelledby="tab-2027" class="stack">
+      <div class="card">
+        <div class="hero">
+          <div>
+            <span class="badge badge-red" style="margin-bottom: 10px;">🚀 Tab mặc định · Tết Đinh Mùi 2027</span>
+            <h1>Hello 2027 — Kế hoạch Mùng 2</h1>
+            <p>Không gian chuẩn bị ngân sách, danh sách đóng góp và kịch bản chương trình Họp Mặt Gia Đình Mùng 2 Tết 2027.</p>
+          </div>
+          <button id="go-2026" class="btn btn-primary" type="button">Xem tổng kết 2026 →</button>
+        </div>
+      </div>
+
+      <div class="grid-3">
+        <div class="kpi">
+          <div class="kpi-label">Quỹ dư từ 2026 chuyển sang</div>
+          <div class="kpi-value text-green">1.160.000đ</div>
+          <div class="kpi-sub">Thu 6.500k − Chi 5.340k (Mùng 2/2026)</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Số hộ tham gia tham chiếu</div>
+          <div class="kpi-value">7 hộ</div>
+          <div class="kpi-sub">Nhà bác 2, 3, 4, 5, 6, 9, 10</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Trạng thái kế hoạch 2027</div>
+          <div class="kpi-value text-gold">Sẵn sàng</div>
+          <div class="kpi-sub">Đang chờ chốt hạng mục &amp; ngân sách mới</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== TAB 2026 ==================== -->
+    <section id="panel-2026" role="tabpanel" aria-labelledby="tab-2026" class="stack hidden">
+      <!-- Header -->
+      <div class="card">
+        <div class="hero">
+          <div>
+            <span class="badge badge-gold" style="margin-bottom: 10px;">🐴 Tết Bính Ngọ 2026 · Tổng hợp đầy đủ</span>
+            <h1>Họp Mặt Gia Đình Mùng 2 – 2026</h1>
+            <p>Trình bày lại từ tài liệu gốc: Thu – Chi thực tế, Kịch bản MC, Văn mẫu xin quỹ và Bản nháp Brainstorm.</p>
+          </div>
+          <a class="doc-link" href="https://docs.google.com/document/d/1HKxevnSud1cPPH71nRI0-cH0R7albB12DS158if9Rsg/edit?tab=t.0" target="_blank" rel="noopener noreferrer">Mở Google Doc gốc ↗</a>
+        </div>
+      </div>
+
+      <!-- Quick Jump Subnav -->
+      <nav class="subnav" aria-label="Mục lục 2026">
+        <a href="#sec-finance">💰 Thu – Chi thực tế</a>
+        <a href="#sec-timeline">🎤 Timeline MC</a>
+        <a href="#sec-letter">🧧 Văn xin quỹ</a>
+        <a href="#sec-brainstorm">🧠 Brainstorm ban đầu</a>
+      </nav>
+
+      <!-- KPI Summary -->
+      <div id="sec-finance" class="grid-3">
+        <div class="kpi">
+          <div class="kpi-label">Tổng thu thực tế</div>
+          <div class="kpi-value text-blue">6.500.000đ</div>
+          <div class="kpi-sub">10 khoản ủng hộ từ các hộ &amp; thành viên</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Tổng chi thực tế (tạm tính)</div>
+          <div class="kpi-value text-red">5.340.000đ</div>
+          <div class="kpi-sub">8 hạng mục · Chiếm 82,2% tổng thu</div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-label">Quỹ còn dư</div>
+          <div class="kpi-value text-green">+1.160.000đ</div>
+          <div class="kpi-sub">Còn lại 17,8% tổng quỹ</div>
+        </div>
+      </div>
+
+      <!-- Income & Expense Tables -->
+      <div class="grid-2">
+        <!-- Income -->
+        <div class="card">
+          <div class="section-head">
+            <h2>💰 Hộ đã ủng hộ tiền Mùng 2</h2>
+            <span class="badge badge-blue">10 khoản</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>Hộ / Thành viên</th>
+                  <th class="num">Số tiền</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr><td>1</td><td>Nhà 2 (Vy – A Tiền)</td><td class="num">500.000đ</td></tr>
+                <tr><td>2</td><td>Bác 4</td><td class="num">500.000đ</td></tr>
+                <tr><td>3</td><td>Anh Kẹo <span class="note">(Nhà Bác 4)</span></td><td class="num">1.000.000đ</td></tr>
+                <tr><td>4</td><td>Chị Tâu</td><td class="num">500.000đ</td></tr>
+                <tr><td>5</td><td>Cô 5</td><td class="num">1.000.000đ</td></tr>
+                <tr><td>6</td><td>A Win</td><td class="num">500.000đ</td></tr>
+                <tr><td>7</td><td>A3</td><td class="num">500.000đ</td></tr>
+                <tr><td>8</td><td>Thím 9</td><td class="num">500.000đ</td></tr>
+                <tr><td>9</td><td>Thím 10</td><td class="num">500.000đ</td></tr>
+                <tr><td>10</td><td>Chú 6</td><td class="num">1.000.000đ</td></tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td colspan="2">Tổng cộng</td>
+                  <td class="num text-blue">6.500.000đ</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+
+        <!-- Expenses -->
+        <div class="card">
+          <div class="section-head">
+            <h2>📤 Chi tiết chi phí thực tế</h2>
+            <span class="badge badge-red">8 hạng mục</span>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>Hạng mục</th>
+                  <th class="num">Số tiền</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td>
+                    Tiền bia đá
+                    <div class="bar-track"><div class="bar-fill" style="width: 30.1%"></div></div>
+                  </td>
+                  <td class="num">1.605.000đ<span class="note">30,1%</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    Tiền thức ăn
+                    <div class="bar-track"><div class="bar-fill" style="width: 18.7%"></div></div>
+                  </td>
+                  <td class="num">1.000.000đ<span class="note">18,7%</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    Pháo hoa đón Tết <span class="badge badge-green" style="padding: 1px 6px; font-size: 11px;">Đã chi</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 15.9%"></div></div>
+                  </td>
+                  <td class="num">850.000đ<span class="note">15,9%</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    12 con ngựa tặng vinh danh <span class="note">Ghi chú gốc: 5 xị → thực tế 470k</span>
+                    <div class="bar-track"><div class="bar-fill" style="width: 8.8%"></div></div>
+                  </td>
+                  <td class="num">470.000đ<span class="note">8,8%</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    Tiền thưởng hoá trang (Cosplay)
+                    <div class="bar-track"><div class="bar-fill" style="width: 7.5%"></div></div>
+                  </td>
+                  <td class="num">400.000đ<span class="note">7,5%</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    Tiền mồi tăng sau
+                    <div class="bar-track"><div class="bar-fill" style="width: 7.2%"></div></div>
+                  </td>
+                  <td class="num">385.000đ<span class="note">7,2%</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    Trang trí
+                    <div class="bar-track"><div class="bar-fill" style="width: 6.4%"></div></div>
+                  </td>
+                  <td class="num">340.000đ<span class="note">6,4%</span></td>
+                </tr>
+                <tr>
+                  <td>
+                    Tiền ngựa trò chơi
+                    <div class="bar-track"><div class="bar-fill" style="width: 5.4%"></div></div>
+                  </td>
+                  <td class="num">290.000đ<span class="note">5,4%</span></td>
+                </tr>
+              </tbody>
+              <tfoot>
+                <tr>
+                  <td>Tổng chi tạm tính (còn dư 1.160.000đ)</td>
+                  <td class="num text-red">5.340.000đ</td>
+                </tr>
+              </tfoot>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- MC Timeline -->
+      <div id="sec-timeline" class="card">
+        <div class="section-head">
+          <h2>🎤 Timeline MC – Party Gia Đình Tết 2026</h2>
+          <span class="badge badge-gold">6 phần · ~2–2,5 tiếng</span>
+        </div>
+
+        <div class="timeline">
+          <!-- Step 1 -->
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-head">
+              <div class="tl-title">1. Đón khách – Ổn định chỗ</div>
+              <span class="badge badge-blue">15–20 phút</span>
+            </div>
+            <blockquote>“Dạ con chào các cô các bác, anh chị em và các cháu. Hôm nay gia đình mình họp mặt đầu năm, đông đủ thế này là quý lắm rồi ạ!”</blockquote>
+            <ul class="clean-list">
+              <li>Mời các cụ ngồi chỗ mát, dễ nói chuyện.</li>
+              <li>Phát kẹo / bánh cho trẻ con trước để khỏi chạy loạn.</li>
+              <li>Anh em tự rót nước, bia (chưa khui ồ ạt).</li>
+            </ul>
+          </div>
+
+          <!-- Step 2 -->
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-head">
+              <div class="tl-title">2. Phát biểu + Văn nghệ mạnh → Văn nghệ tự do</div>
+              <span class="badge badge-blue">30–40 phút</span>
+            </div>
+
+            <div class="sub-block" style="margin-top: 4px; padding-top: 4px; border-top: none;">
+              <h4>🔴 2.1 Phát biểu mở đầu (ngắn – gãy – có trọng lượng)</h4>
+              <blockquote>“Dạ con xin phép cả nhà mình ổn định một chút để bước vào phần chính của buổi họp mặt đầu năm ạ. Hôm nay gia đình mình đông đủ thế này là rất quý. Một năm qua ai cũng bận rộn, nhưng Tết là lúc mình gác lại hết, ngồi với nhau cho trọn tình gia đình.”</blockquote>
+              <ul class="clean-list">
+                <li>Mời <strong>1 người lớn đại diện</strong> (bác/cô) phát biểu ngắn: chúc Tết, nhắc truyền thống gia đình (không quá 3–5 phút).</li>
+                <li>MC chốt: <em>“Con xin cảm ơn lời chia sẻ rất ấm áp của bác/cô. Giờ thì xin phép chuyển sang phần… vui nhất của buổi hôm nay ạ 😄”</em></li>
+              </ul>
+            </div>
+
+            <div class="sub-block">
+              <h4>🔥 2.2 Văn nghệ “mạnh” – Có chủ đích (10–15 phút)</h4>
+              <blockquote>“Tết mà không có văn nghệ thì chưa phải Tết ạ! Con xin mời cả nhà mình cùng hưởng ứng vài tiết mục mở màn cho nóng không khí.”</blockquote>
+              <ul class="clean-list">
+                <li>1 bài hát mở màn (ưu tiên người tự tin), 1 tiết mục “cây nhà lá vườn” (song ca, tam ca).</li>
+                <li>Có thể hô hào: <em>“Ai lên trước lì xì trước”</em> 😄 — MC giữ nhịp vỗ tay lớn.</li>
+              </ul>
+            </div>
+
+            <div class="sub-block">
+              <h4>🎶 2.3 Văn nghệ tự do – Ai muốn làm gì làm (15–20 phút)</h4>
+              <blockquote>“Giờ thì con xin phép nhường sân cho cả nhà. Ai muốn hát thì hát, muốn góp vui thì cứ tự nhiên, không cần đăng ký ạ!”</blockquote>
+              <ul class="clean-list">
+                <li>MC không điều khiển cứng; chỉ hỗ trợ gọi người, bật nhạc để không khí tự chảy.</li>
+              </ul>
+            </div>
+          </div>
+
+          <!-- Step 3 -->
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-head">
+              <div class="tl-title">3. Trò chơi nhẹ – Kéo không khí</div>
+              <span class="badge badge-blue">20 phút</span>
+            </div>
+            <blockquote>“Dạ, giờ ăn cũng kha khá rồi, con xin phép làm nóng không khí chút cho vui nhà vui cửa ạ.”</blockquote>
+            <ul class="clean-list">
+              <li>Chọn 1–2 trò: <strong>Đố vui ngày Tết</strong> (dễ, ai cũng trả lời được), <strong>Trẻ con bốc thăm nhận quà</strong>, <strong>Thi tạo dáng / cosplay vui vui</strong>.</li>
+              <li><strong>Lưu ý:</strong> Không nhấn mạnh giải thưởng tiền — chỉ nói <em>“có quà nhỏ lấy hên đầu năm”</em>.</li>
+            </ul>
+          </div>
+
+          <!-- Step 4 -->
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-head">
+              <div class="tl-title">4. Công bố giải Cosplay / Giải vui</div>
+              <span class="badge badge-blue">10 phút</span>
+            </div>
+            <blockquote>“Giải này là cho vui thôi ạ, chủ yếu là để cả nhà cười với nhau đầu năm.”</blockquote>
+            <ul class="clean-list">
+              <li>Gọi tên người thắng → trao quà → cả nhà vỗ tay là xong, <strong>không kéo dài</strong>.</li>
+            </ul>
+          </div>
+
+          <!-- Step 5 -->
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-head">
+              <div class="tl-title">5. Giai đoạn “Chill” – Tự do</div>
+              <span class="badge badge-blue">30–60 phút</span>
+            </div>
+            <blockquote>“Giờ thì chương trình xin phép… giải tán có kiểm soát 😄 Cô bác, anh em mình nói chuyện tự nhiên, ai hát được thì hát, ai uống thì uống vừa phải ạ.”</blockquote>
+            <ul class="clean-list">
+              <li>MC không cần cầm mic nữa; chỉ hỗ trợ gọi trẻ con, nhắc an toàn khi cần.</li>
+            </ul>
+          </div>
+
+          <!-- Step 6 -->
+          <div class="tl-item">
+            <span class="tl-dot"></span>
+            <div class="tl-head">
+              <div class="tl-title">6. Kết – Lời chúc cuối</div>
+              <span class="badge badge-blue">5 phút</span>
+            </div>
+            <blockquote>“Trước khi tan tiệc, con xin đại diện chúc các cô các bác mạnh khỏe, chúc anh chị em một năm mới bình an, làm ăn thuận lợi, các cháu hay ăn chóng lớn, học giỏi, ngoan ngoãn. Cảm ơn cả nhà đã có mặt đông đủ để giữ gìn truyền thống sum họp của gia đình mình ạ.”</blockquote>
+          </div>
+        </div>
+      </div>
+
+      <!-- Fundraising Announcement -->
+      <div id="sec-letter" class="card">
+        <div class="section-head">
+          <h2>🧧 Văn mẫu thông báo đóng quỹ (Tết Bính Ngọ 2026)</h2>
+          <button id="btn-copy-letter" class="btn" type="button">📋 Copy văn mẫu</button>
+        </div>
+
+        <div id="letter-content" class="letter">
+          <strong>Thông báo đóng quỹ họp mặt gia đình – Tết Bính Ngọ 2026 🎉🧧</strong>
+          <p>Con chào các cô bác trong đại gia đình ạ!</p>
+          <p>Tết Bính Ngọ 2026 sắp tới. Như mọi năm, gia đình mình sẽ có buổi sum họp đầu năm để cả nhà gặp gỡ, ăn bữa cơm chung, hỏi han nhau sau một năm và chúc nhau năm mới bình an, vui vẻ.</p>
+          <p>Đây là dịp để các cụ có không khí ấm áp, các cháu có niềm vui ngày Tết, con cháu trong nhà được quây quần đông đủ cho trọn nghĩa gia đình.</p>
+          <p>Để việc chuẩn bị được gọn gàng, đơn giản, con xin phép đại diện đứng ra lo phần chung và mong các nhà cùng đóng góp quỹ họp mặt với mức:</p>
+          <div class="letter-highlight">
+            👉 500.000đ / mỗi hộ<br />
+            👉 Hoặc tùy theo hoàn cảnh của từng nhà, hoàn toàn tự nguyện, không áp lực.
+          </div>
+          <p>Mục đích là để buổi họp mặt diễn ra vui vẻ, chu đáo, mọi người chỉ cần tới tham dự cho thoải mái, không phải lo nghĩ hay chuẩn bị thêm gì nhiều.</p>
+          <p>Mọi sự đóng góp của cô bác sẽ được ghi nhận qua tất cả các kênh chuyển khoản QR, tiền mặt đóng dùm hoặc tuỳ hình thức góp bia rượu, đồ ăn ngon, bàn ghế đạo cụ.</p>
+          <p><strong>Xin cảm ơn gia đình.</strong></p>
+        </div>
+      </div>
+
+      <!-- Initial Brainstorm (Collapsible) -->
+      <details id="sec-brainstorm" class="accordion">
+        <summary>
+          <span>🧠 Bản nháp Brainstorm ban đầu (Dự trù 200k/hộ → Cân quỹ)</span>
+          <span class="badge badge-gold">Mở xem chi tiết</span>
+        </summary>
+        <div class="accordion-body stack">
+          <div class="grid-2">
+            <div>
+              <h4 style="margin-bottom: 8px;">Dự trù sơ bộ ban đầu (7 hộ: bác 2, 3, 4, 5, 6, 9, 10)</h4>
+              <table>
+                <tbody>
+                  <tr><td>Bia (2 thùng × 500k)</td><td class="num">1.000.000đ</td></tr>
+                  <tr><td>Quà cosplay (Nhất 500k, Nhì 400k)</td><td class="num">900.000đ</td></tr>
+                  <tr><td>Trò chơi + quà lặt vặt</td><td class="num">500.000đ</td></tr>
+                  <tr><td>Đồ ăn (soft estimate)</td><td class="num">500.000đ</td></tr>
+                </tbody>
+                <tfoot>
+                  <tr><td>Tổng chi dự kiến</td><td class="num text-red">2.900.000đ</td></tr>
+                  <tr><td>Thu dự kiến (7 hộ × 200k)</td><td class="num text-blue">1.400.000đ</td></tr>
+                  <tr><td>Chênh lệch ban đầu</td><td class="num text-red">Âm ~1.500.000đ</td></tr>
+                </tfoot>
+              </table>
+            </div>
+
+            <div class="stack" style="gap: 12px;">
+              <div class="option-card">
+                <h4>🔍 Insight nhanh</h4>
+                <p style="font-size: 13px; color: var(--muted);">Bia (1.000k) + Quà cosplay (900k) = <strong>1.900.000đ</strong> đã vượt tổng thu 1.400k. Quỹ 200k/hộ chỉ đủ cho 1–2 hạng mục lớn.</p>
+              </div>
+              <div class="option-card">
+                <h4>❓ Các mục cần chốt sớm</h4>
+                <ul class="clean-list">
+                  <li>Karaoke / loa, Trang trí, Lì xì trẻ con?</li>
+                  <li>Cosplay có thêm giải phụ không?</li>
+                  <li>7 hộ có uống hết 2 thùng bia thật không?</li>
+                </ul>
+              </div>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div class="option-card">
+              <h4>🅰️ Giữ 200k / hộ</h4>
+              <ul class="clean-list">
+                <li>Bia giảm còn <strong>1 thùng</strong></li>
+                <li>Cosplay giữ giải nhất, cắt giải nhì</li>
+                <li>Đồ ăn: mỗi nhà góp 1 món</li>
+              </ul>
+            </div>
+            <div class="option-card">
+              <h4>🅱️ Tăng quỹ</h4>
+              <ul class="clean-list">
+                <li>7 hộ × 300k = <strong>2.100.000đ</strong></li>
+                <li>7 hộ × 400k = <strong>2.800.000đ</strong></li>
+                <li>Thực tế sau đó chốt gợi ý <strong>500k/hộ</strong> tự nguyện</li>
+              </ul>
+            </div>
+            <div class="option-card">
+              <h4>🅾️ Phương án Mix</h4>
+              <ul class="clean-list">
+                <li>Quỹ chung lo bia + giải cosplay</li>
+                <li>Đồ ăn mỗi nhà tự mang</li>
+                <li>Trò chơi gọn xuống ~200–300k</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </details>
     </section>
   </main>
 
   <script>
-    const tabData = {
-      '2027': {
-        greetings: ['Hello 2027!', 'Xin chào 2027 — m2-2027!', 'Welcome to 2027!'],
-        desc: 'Tab mặc định cho kế hoạch & nội dung năm 2027 của dự án m2-2027.',
-        badge: 'Mặc định',
-        emoji: '🚀'
-      },
-      '2026': {
-        greetings: ['Hello 2026!', 'Tổng kết 2026 — m2-2027!', 'Lookback 2026!'],
-        desc: 'Tab lưu trữ & đối chiếu dữ liệu năm 2026.',
-        badge: 'Lưu trữ',
-        emoji: '📅'
-      }
+    const tabBtns = document.querySelectorAll('[role="tab"]');
+    const panels = {
+      '2027': document.getElementById('panel-2027'),
+      '2026': document.getElementById('panel-2026')
     };
 
-    const langIdx = { '2027': 0, '2026': 0 };
-    const counts = { '2027': 0, '2026': 0 };
-    let activeYear = window.location.hash === '#2026' ? '2026' : '2027';
-
-    const greetingEl = document.getElementById('greeting');
-    const descEl = document.getElementById('desc');
-    const badgeEl = document.getElementById('badge');
-    const waveEl = document.getElementById('wave');
-    const counterEl = document.getElementById('counter');
-    const panelEl = document.getElementById('panel-content');
-    const tabBtns = document.querySelectorAll('[role="tab"]');
-
-    function animateWave() {
-      waveEl.style.transform = 'rotate(20deg) scale(1.15)';
-      setTimeout(() => { waveEl.style.transform = 'rotate(-10deg) scale(1.05)'; }, 140);
-      setTimeout(() => { waveEl.style.transform = 'rotate(0deg) scale(1)'; }, 280);
-    }
-
-    function render(year) {
-      activeYear = year;
-      const data = tabData[year];
-      greetingEl.textContent = data.greetings[langIdx[year]];
-      descEl.textContent = data.desc;
-      waveEl.textContent = data.emoji;
-      badgeEl.innerHTML = `<span class="dot"></span>${data.badge}`;
-      counterEl.textContent = `${counts[year]} lượt chào (${year})`;
-      panelEl.setAttribute('aria-labelledby', `tab-${year}`);
-
+    function switchTab(year, updateHash = true) {
+      const target = year === '2026' ? '2026' : '2027';
       tabBtns.forEach((btn) => {
-        btn.setAttribute('aria-selected', String(btn.dataset.year === year));
+        btn.setAttribute('aria-selected', String(btn.dataset.year === target));
       });
+      Object.entries(panels).forEach(([key, el]) => {
+        el.classList.toggle('hidden', key !== target);
+      });
+      if (updateHash) {
+        history.replaceState(null, '', `#${target}`);
+      }
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     tabBtns.forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const year = btn.dataset.year;
-        history.replaceState(null, '', `#${year}`);
-        render(year);
-        animateWave();
-      });
+      btn.addEventListener('click', () => switchTab(btn.dataset.year));
     });
 
-    document.getElementById('btn-wave').addEventListener('click', () => {
-      counts[activeYear] += 1;
-      counterEl.textContent = `${counts[activeYear]} lượt chào (${activeYear})`;
-      animateWave();
+    document.getElementById('go-2026').addEventListener('click', () => switchTab('2026'));
+
+    const copyBtn = document.getElementById('btn-copy-letter');
+    copyBtn.addEventListener('click', async () => {
+      const text = document.getElementById('letter-content').innerText.trim();
+      try {
+        await navigator.clipboard.writeText(text);
+        copyBtn.textContent = '✅ Đã copy!';
+        setTimeout(() => { copyBtn.textContent = '📋 Copy văn mẫu'; }, 2000);
+      } catch {
+        copyBtn.textContent = '⚠️ Không copy được';
+      }
     });
 
-    document.getElementById('btn-lang').addEventListener('click', () => {
-      const list = tabData[activeYear].greetings;
-      langIdx[activeYear] = (langIdx[activeYear] + 1) % list.length;
-      greetingEl.textContent = list[langIdx[activeYear]];
-      animateWave();
-    });
-
-    render(activeYear);
+    // Default 2027, unless URL hash explicitly asks for #2026 or a #sec-* anchor
+    const initialHash = window.location.hash;
+    if (initialHash === '#2026' || initialHash.startsWith('#sec-')) {
+      switchTab('2026', false);
+    } else {
+      switchTab('2027', false);
+    }
   </script>
 </body>
 </html>
