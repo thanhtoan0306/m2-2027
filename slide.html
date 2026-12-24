@@ -3,449 +3,145 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Slide MC &amp; Khung Giờ Chương Trình — Mùng 2 Tết 2027</title>
+  <title>Trình Chiếu Mùng 2 Tết Đinh Mùi 2027 — Sân Nhà Thanh Tú</title>
   <style>
     :root {
       color-scheme: light;
-      --bg: #f8fafc;
+      --gold: #fde68a;
+      --gold-strong: #f59e0b;
+      --red-dark: #450a0a;
+      --red-mid: #991b1b;
+      --red-bright: #dc2626;
       --surface: #ffffff;
       --surface-alt: #f1f5f9;
       --border: rgba(15, 23, 42, 0.12);
-      --wire: rgba(15, 23, 42, 0.22);
       --text: #0f172a;
       --muted: #475569;
-      --accent: #dc2626;
-      --accent-soft: rgba(220, 38, 38, 0.09);
-      --gold: #d97706;
-      --gold-soft: rgba(217, 119, 6, 0.11);
-      --green: #059669;
-      --green-soft: rgba(5, 150, 105, 0.11);
-      --blue: #0284c7;
-      --blue-soft: rgba(2, 132, 199, 0.11);
-      --purple: #7c3aed;
-      --purple-soft: rgba(124, 58, 237, 0.11);
-      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.05);
     }
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.55;
-      font-size: 14px;
-      padding-bottom: 56px;
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 45%, #450a0a 100%);
+      color: #ffffff;
     }
 
-    /* Sticky Topbar */
-    .topbar {
-      position: sticky;
-      top: 0;
-      z-index: 30;
-      backdrop-filter: blur(12px);
-      background: color-mix(in srgb, var(--surface) 90%, transparent);
-      border-bottom: 1px solid var(--border);
-    }
-    .topbar-inner {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 10px 20px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-    }
-    .brand {
+    /* Full-Viewport Audience TV Stage */
+    .tv-stage {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      padding: 68px 44px 76px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      text-decoration: none;
-      color: var(--text);
-      font-weight: 700;
-      font-size: 15px;
+      justify-content: center;
+      background:
+        radial-gradient(circle at top right, rgba(251, 191, 36, 0.18), transparent 50%),
+        radial-gradient(circle at bottom left, rgba(251, 191, 36, 0.14), transparent 48%),
+        linear-gradient(135deg, #7f1d1d 0%, #991b1b 45%, #450a0a 100%);
     }
-    .brand-icon {
-      width: 34px;
-      height: 34px;
-      border-radius: 10px;
-      display: grid;
-      place-items: center;
-      background: var(--accent-soft);
-      font-size: 18px;
+
+    .tv-canvas {
+      width: 100%;
+      max-width: 1240px;
+      height: 100%;
+      border-radius: 26px;
+      border: 2px solid rgba(251, 191, 36, 0.42);
+      background: rgba(15, 23, 42, 0.24);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.35);
+      padding: 36px 48px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 18px;
+      overflow: hidden;
+      position: relative;
     }
-    .brand-sub {
-      display: block;
-      font-size: 12px;
-      font-weight: 500;
-      color: var(--muted);
-      line-height: 1.2;
-    }
-    .topbar-actions {
+
+    /* Floating Minimal Corner Controls */
+    .corner-left,
+    .corner-right {
+      position: fixed;
+      top: 14px;
+      z-index: 40;
       display: flex;
       align-items: center;
       gap: 8px;
-      flex-wrap: wrap;
     }
-    .btn {
+    .corner-left { left: 18px; }
+    .corner-right { right: 18px; }
+
+    .glass-btn {
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 13px;
-      font-weight: 600;
-      padding: 7px 12px;
-      border-radius: 10px;
-      cursor: pointer;
+      padding: 7px 13px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.24);
+      background: rgba(15, 23, 42, 0.45);
+      backdrop-filter: blur(8px);
+      color: #f8fafc;
+      font-size: 12.5px;
+      font-weight: 700;
       text-decoration: none;
-      transition: all 0.15s ease;
-      white-space: nowrap;
-    }
-    .btn:hover { border-color: var(--accent); color: var(--accent); }
-    .btn-primary {
-      background: var(--accent);
-      color: #ffffff;
-      border-color: transparent;
-    }
-    .btn-primary:hover { opacity: 0.92; color: #ffffff; }
-    .btn.active {
-      background: var(--text);
-      color: #ffffff;
-      border-color: transparent;
-    }
-
-    /* Container */
-    .container {
-      max-width: 1180px;
-      margin: 0 auto;
-      padding: 20px 20px 0;
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
-    .card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 18px 20px;
-      box-shadow: var(--shadow);
-    }
-    .hidden { display: none !important; }
-
-    /* Control Strip (Start Time + Total Duration + View Mode) */
-    .control-bar {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
-      gap: 14px;
-    }
-    .control-group {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 10px;
-    }
-    .time-select {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      font-weight: 700;
-      padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid var(--border);
-      background: var(--surface-alt);
-      color: var(--text);
-    }
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 5px;
-      font-size: 12px;
-      font-weight: 700;
-      padding: 4px 10px;
-      border-radius: 999px;
-      white-space: nowrap;
-    }
-    .badge-red { background: var(--accent-soft); color: var(--accent); }
-    .badge-gold { background: var(--gold-soft); color: var(--gold); }
-    .badge-green { background: var(--green-soft); color: var(--green); }
-    .badge-blue { background: var(--blue-soft); color: var(--blue); }
-    .badge-purple { background: var(--purple-soft); color: var(--purple); }
-
-    /* Main Deck Layout: Sidebar + Active Wireframe Stage */
-    .deck-layout {
-      display: grid;
-      grid-template-columns: 310px minmax(0, 1fr);
-      gap: 18px;
-      align-items: start;
-    }
-    @media (max-width: 900px) {
-      .deck-layout { grid-template-columns: 1fr; }
-    }
-
-    /* Slide List Sidebar */
-    .slide-nav {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
-      box-shadow: var(--shadow);
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      max-height: 76vh;
-      overflow-y: auto;
-    }
-    .nav-item {
-      width: 100%;
-      text-align: left;
-      background: transparent;
-      border: 1px solid transparent;
-      border-radius: 10px;
-      padding: 9px 11px;
       cursor: pointer;
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
       transition: all 0.15s ease;
-      font-family: inherit;
+      white-space: nowrap;
     }
-    .nav-item:hover { background: var(--surface-alt); }
-    .nav-item.active {
-      background: var(--accent-soft);
-      border-color: rgba(220, 38, 38, 0.28);
+    .glass-btn:hover {
+      background: rgba(15, 23, 42, 0.78);
+      border-color: rgba(251, 191, 36, 0.7);
+      color: #fde68a;
     }
-    .nav-num {
-      width: 24px;
-      height: 24px;
-      border-radius: 7px;
-      display: grid;
-      place-items: center;
-      font-size: 11px;
-      font-weight: 800;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      background: var(--surface-alt);
-      color: var(--muted);
-      flex-shrink: 0;
-      margin-top: 1px;
+    .glass-btn.gold {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: rgba(251, 191, 36, 0.6);
+      color: #fef3c7;
     }
-    .nav-item.active .nav-num {
-      background: var(--accent);
-      color: #ffffff;
-    }
-    .nav-title {
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text);
-      line-height: 1.3;
-    }
-    .nav-time {
-      font-size: 11.5px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      color: var(--muted);
-      margin-top: 2px;
+    .glass-btn.gold:hover {
+      background: rgba(245, 158, 11, 0.42);
     }
 
-    /* Wireframe Slide Stage (16:9 TV Preview + MC Cue Panel) */
-    .stage-wrap {
-      display: flex;
-      flex-direction: column;
-      gap: 14px;
-    }
-    .slide-frame {
-      background: var(--surface);
-      border: 2px dashed var(--wire);
-      border-radius: 18px;
-      padding: 24px 28px;
-      min-height: 410px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 18px;
-      position: relative;
-      box-shadow: var(--shadow);
-      background-image: radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
-      background-size: 18px 18px;
-    }
-    .wf-tag {
+    /* Bottom Floating Slide Navigation */
+    .bottom-nav {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 40;
       display: inline-flex;
       align-items: center;
-      gap: 6px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 11px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      padding: 3px 9px;
-      border-radius: 6px;
-      background: var(--surface-alt);
-      border: 1px dashed var(--wire);
-      color: var(--muted);
-    }
-    .slide-top {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      justify-content: space-between;
       gap: 10px;
-    }
-    .slide-clock {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 13px;
-      font-weight: 800;
-      padding: 5px 12px;
+      padding: 6px 10px;
       border-radius: 999px;
-      background: var(--accent-soft);
-      color: var(--accent);
+      background: rgba(15, 23, 42, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      backdrop-filter: blur(8px);
+      opacity: 0.45;
+      transition: opacity 0.2s ease;
     }
-    .slide-body {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 18px;
-      align-items: stretch;
-    }
-    @media (max-width: 720px) {
-      .slide-body { grid-template-columns: 1fr; }
-    }
-    .wf-box {
-      background: var(--surface);
-      border: 1.5px dashed var(--wire);
-      border-radius: 14px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .wf-box-label {
-      font-size: 11px;
-      font-weight: 800;
-      text-transform: uppercase;
-      letter-spacing: 0.05em;
-      color: var(--muted);
-    }
-    .slide-title {
-      font-size: clamp(20px, 2.6vw, 26px);
-      font-weight: 800;
-      letter-spacing: -0.02em;
-      line-height: 1.25;
-    }
-    .wf-visual-placeholder {
-      flex: 1;
-      min-height: 120px;
-      border-radius: 10px;
-      background: var(--surface-alt);
-      border: 1px dashed var(--wire);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      text-align: center;
-      padding: 14px;
-      color: var(--muted);
+    .bottom-nav:hover { opacity: 1; }
+    .slide-counter {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
       font-size: 13px;
-      gap: 6px;
-    }
-    .wf-visual-placeholder .big-emoji { font-size: 32px; }
-
-    /* MC Cue Card */
-    .mc-cue {
-      background: var(--gold-soft);
-      border: 1px solid rgba(217, 119, 6, 0.28);
-      border-radius: 14px;
-      padding: 16px 18px;
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-    .mc-quote {
-      background: var(--surface);
-      border-left: 3px solid var(--gold);
-      padding: 10px 12px;
-      border-radius: 0 10px 10px 0;
-      font-style: italic;
-      font-size: 13.5px;
-      color: var(--text);
-    }
-    .mc-bullets {
-      padding-left: 18px;
-      font-size: 13px;
-      color: var(--text);
-      display: flex;
-      flex-direction: column;
-      gap: 5px;
-    }
-    .mc-warn {
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--accent);
-      background: var(--surface);
-      padding: 7px 10px;
-      border-radius: 8px;
-      border: 1px dashed rgba(220, 38, 38, 0.35);
+      font-weight: 800;
+      color: #fde68a;
+      padding: 0 6px;
+      white-space: nowrap;
     }
 
-    /* Audience Fullscreen View (hidden in normal MC wireframe mode) */
-    .audience-view {
-      display: none;
-    }
-
-    /* Fullscreen Slide Mode — AUDIENCE ONLY (no MC notes/cues; works with native Fullscreen API AND CSS fallback) */
-    .stage-wrap:fullscreen,
-    .stage-wrap:-webkit-full-screen,
-    .stage-wrap.is-fullscreen {
-      position: fixed;
-      inset: 0;
-      z-index: 9999;
-      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 45%, #450a0a 100%);
-      padding: 28px 40px 20px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      height: 100vh;
-      width: 100vw;
-      gap: 16px;
-    }
-    .stage-wrap:fullscreen .slide-frame,
-    .stage-wrap:-webkit-full-screen .slide-frame,
-    .stage-wrap.is-fullscreen .slide-frame {
-      flex: 1;
-      min-height: 0;
-      padding: 40px 56px;
-      background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.16), transparent 55%),
-                  radial-gradient(circle at bottom left, rgba(251, 191, 36, 0.12), transparent 50%),
-                  rgba(15, 23, 42, 0.25);
-      border: 2px solid rgba(251, 191, 36, 0.45);
-      border-radius: 24px;
-      color: #fef3c7;
-      justify-content: center;
-      align-items: center;
-      text-align: center;
-    }
-    .stage-wrap:fullscreen .mc-only,
-    .stage-wrap:-webkit-full-screen .mc-only,
-    .stage-wrap.is-fullscreen .mc-only {
-      display: none !important;
-    }
-    .stage-wrap:fullscreen .audience-view,
-    .stage-wrap:-webkit-full-screen .audience-view,
-    .stage-wrap.is-fullscreen .audience-view {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      gap: 20px;
-      width: 100%;
-      max-width: 1120px;
-      margin: auto;
-    }
+    /* Audience Slide Typography & Media */
     .aud-kicker {
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      padding: 8px 20px;
+      padding: 7px 18px;
       border-radius: 999px;
-      font-size: 15px;
+      font-size: 14px;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
@@ -454,19 +150,20 @@
       color: #fde68a;
     }
     .aud-emoji {
-      font-size: 64px;
+      font-size: 68px;
       line-height: 1;
     }
     .aud-title {
-      font-size: clamp(34px, 4.8vw, 62px);
+      font-size: clamp(30px, 4.4vw, 58px);
       font-weight: 900;
       letter-spacing: -0.02em;
       line-height: 1.15;
       color: #ffffff;
       text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+      max-width: 1040px;
     }
     .aud-sub {
-      font-size: clamp(18px, 2.2vw, 26px);
+      font-size: clamp(16px, 2vw, 24px);
       font-weight: 500;
       color: #fde68a;
       max-width: 860px;
@@ -477,11 +174,11 @@
       align-items: center;
       justify-content: center;
       gap: 20px;
-      max-height: 36vh;
+      max-height: 42vh;
       width: 100%;
     }
     .aud-media img {
-      max-height: 34vh;
+      max-height: 40vh;
       max-width: 48%;
       border-radius: 16px;
       border: 2px solid rgba(251, 191, 36, 0.55);
@@ -489,159 +186,369 @@
       object-fit: contain;
     }
     .aud-media.single img {
-      max-width: 78%;
-    }
-    .stage-wrap:fullscreen .stage-footer,
-    .stage-wrap:-webkit-full-screen .stage-footer,
-    .stage-wrap.is-fullscreen .stage-footer {
-      background: rgba(15, 23, 42, 0.55);
-      border-color: rgba(255, 255, 255, 0.18);
-      color: #f8fafc;
-      opacity: 0.32;
-      transition: opacity 0.2s ease;
-    }
-    .stage-wrap:fullscreen .stage-footer:hover,
-    .stage-wrap:-webkit-full-screen .stage-footer:hover,
-    .stage-wrap.is-fullscreen .stage-footer:hover {
-      opacity: 1;
-    }
-    .stage-wrap:fullscreen .stage-footer .btn:not(.btn-primary),
-    .stage-wrap:-webkit-full-screen .stage-footer .btn:not(.btn-primary),
-    .stage-wrap.is-fullscreen .stage-footer .btn:not(.btn-primary) {
-      background: rgba(255, 255, 255, 0.12);
-      border-color: rgba(255, 255, 255, 0.25);
-      color: #ffffff;
+      max-width: 82%;
     }
 
-    /* Footer Controls (Fullscreen + Prev/Next) */
-    .stage-footer {
+    /* Slide 08 Karaoke (2-Column Contained Layout) */
+    .kara-wrap {
+      width: 100%;
+      max-width: 1100px;
+      text-align: left;
+    }
+    .kara-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.55fr) minmax(260px, 0.95fr);
+      gap: 18px;
+      align-items: start;
+      width: 100%;
+    }
+    .kara-col {
+      display: flex;
+      flex-direction: column;
+      gap: 9px;
+      min-width: 0;
+    }
+    .kara-player {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 54vh;
+      border-radius: 14px;
+      overflow: hidden;
+      background: #0f172a;
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.4);
+    }
+    .kara-player iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: none;
+      display: block;
+    }
+    .kara-player.is-yt-fullscreen,
+    .kara-player:fullscreen,
+    .kara-player:-webkit-full-screen {
+      position: fixed !important;
+      inset: 0 !important;
+      z-index: 10050 !important;
+      width: 100vw !important;
+      height: 100vh !important;
+      max-height: 100vh !important;
+      aspect-ratio: auto !important;
+      border-radius: 0 !important;
+      border: none !important;
+      background: #000000 !important;
+    }
+    .yt-fs-exit {
+      display: none;
+      position: fixed;
+      top: 14px;
+      right: 16px;
+      z-index: 10060;
+      background: rgba(15, 23, 42, 0.8);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .kara-player.is-yt-fullscreen .yt-fs-exit,
+    .kara-player:fullscreen .yt-fs-exit,
+    .kara-player:-webkit-full-screen .yt-fs-exit {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .kara-player-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 12px 16px;
-      box-shadow: var(--shadow);
+      gap: 8px;
+    }
+    .kara-search-row {
+      display: flex;
+      gap: 6px;
+      width: 100%;
+    }
+    .kara-input {
+      flex: 1;
+      min-width: 0;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      background: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
+      font-size: 13px;
+      font-family: inherit;
+    }
+    .kara-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+    }
+    .kara-chip {
+      border: 1px solid rgba(251, 191, 36, 0.42);
+      background: rgba(255, 255, 255, 0.12);
+      color: #fde68a;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+    }
+    .kara-chip:hover { background: rgba(251, 191, 36, 0.28); }
+    .kara-status {
+      font-size: 12px;
+      color: #fde68a;
+      line-height: 1.4;
+    }
+    .kara-status a { color: #93c5fd; font-weight: 700; }
+    .kara-results {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 30vh;
+      overflow-y: auto;
+    }
+    .kara-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 8px;
+      border-radius: 10px;
+      background: rgba(15, 23, 42, 0.6);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+    }
+    .kara-item:hover { border-color: #fde68a; }
+    .kara-thumb {
+      width: 64px;
+      height: 36px;
+      border-radius: 6px;
+      object-fit: cover;
+      flex-shrink: 0;
+    }
+    .kara-item-title {
+      font-size: 12px;
+      font-weight: 700;
+      color: #ffffff;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .kara-item-sub {
+      font-size: 11px;
+      color: #fde68a;
     }
 
-    /* Run-of-Show Overview Table (All 10 Slides) */
-    .overview-table {
+    /* MC Cue & Timeline Modal (Hidden by Default) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.72);
+      backdrop-filter: blur(6px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+    .modal-backdrop.hidden { display: none !important; }
+    .modal-card {
       width: 100%;
-      border-collapse: collapse;
-      font-size: 13.5px;
+      max-width: 780px;
+      max-height: 86vh;
+      background: var(--surface);
+      color: var(--text);
+      border-radius: 18px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
     }
-    .overview-table th,
-    .overview-table td {
-      padding: 11px 10px;
+    .modal-head {
+      padding: 16px 20px;
       border-bottom: 1px solid var(--border);
-      text-align: left;
-      vertical-align: top;
-    }
-    .overview-table th {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.04em;
-      color: var(--muted);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
       background: var(--surface-alt);
     }
-    .overview-table tr:hover td { background: var(--surface-alt); cursor: pointer; }
-    .mono {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      white-space: nowrap;
+    .modal-tabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .modal-tab {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 12.5px;
       font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 7px;
+      cursor: pointer;
+    }
+    .modal-tab.active {
+      background: var(--red-bright);
+      color: #ffffff;
+    }
+    .modal-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .btn-light {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 9px;
+      cursor: pointer;
+    }
+    .btn-light:hover { border-color: var(--red-bright); color: var(--red-bright); }
+
+    .mc-quote {
+      background: rgba(245, 158, 11, 0.1);
+      border-left: 4px solid #d97706;
+      padding: 12px 14px;
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text);
+    }
+    .mc-bullets {
+      padding-left: 20px;
+      font-size: 14px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+    .mc-warn {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--red-bright);
+      background: rgba(220, 38, 38, 0.08);
+      border: 1px dashed rgba(220, 38, 38, 0.35);
+      padding: 10px 12px;
+      border-radius: 10px;
+    }
+    .tl-row {
+      width: 100%;
+      text-align: left;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 12px;
+      padding: 10px 14px;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-family: inherit;
+    }
+    .tl-row:hover { border-color: var(--red-bright); background: var(--surface-alt); }
+    .tl-row.active {
+      border-color: var(--red-bright);
+      background: rgba(220, 38, 38, 0.07);
+    }
+    .tl-time {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--red-bright);
+      white-space: nowrap;
+    }
+    .time-select {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    @media (max-width: 820px) {
+      .tv-stage { padding: 62px 16px 68px; }
+      .tv-canvas { padding: 20px 18px; }
+      .kara-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
-  <header class="topbar">
-    <div class="topbar-inner">
-      <a class="brand" href="index.html#2027">
-        <span class="brand-icon">🎬</span>
-        <div>
-          Slide MC &amp; Khung Giờ — Mùng 2 Tết 2027
-          <span class="brand-sub">Wireframe dẫn chương trình · Chống lố giờ các tiết mục</span>
-        </div>
-      </a>
+  <!-- Minimal Floating Corner Controls -->
+  <div class="corner-left">
+    <a class="glass-btn" href="index.html#2027">← Trang chính</a>
+    <a class="glass-btn" href="y-tuong.html">💡 Ý tưởng</a>
+  </div>
 
-      <div class="topbar-actions">
-        <a class="btn" href="index.html#2027">← Trang chính</a>
-        <a class="btn" href="y-tuong.html">💡 Kho Ý Tưởng</a>
-        <button id="btn-mode-deck" class="btn active" type="button">🖥️ Chế độ Slide</button>
-        <button id="btn-mode-table" class="btn" type="button">📋 Bảng tổng giờ</button>
+  <div class="corner-right">
+    <button id="btn-mc-modal" class="glass-btn gold" type="button" title="Mở ghi chú MC &amp; Timeline (phím M)">📋 MC &amp; Timeline</button>
+    <button id="btn-os-fullscreen" class="glass-btn" type="button" title="Toàn màn hình trình duyệt (phím F)">⛶ Fullscreen</button>
+  </div>
+
+  <!-- Full-Viewport Audience TV Stage (DEFAULT VIEW) -->
+  <main class="tv-stage">
+    <section id="tv-canvas" class="tv-canvas" aria-live="polite"></section>
+  </main>
+
+  <!-- Minimal Bottom Floating Navigation -->
+  <nav class="bottom-nav" aria-label="Điều hướng slide">
+    <button id="btn-prev" class="glass-btn" type="button">← Trước</button>
+    <span id="slide-counter" class="slide-counter">01 / 10</span>
+    <button id="btn-next" class="glass-btn gold" type="button">Tiếp →</button>
+  </nav>
+
+  <!-- MC Cue & Timeline Modal (Hidden until corner button clicked) -->
+  <div id="mc-modal" class="modal-backdrop hidden" role="dialog" aria-modal="true" aria-label="Ghi chú MC và Timeline">
+    <div class="modal-card">
+      <div class="modal-head">
+        <div class="modal-tabs" role="tablist">
+          <button id="mtab-cue" class="modal-tab active" data-mtab="cue" type="button">🎤 Ghi chú MC Slide này</button>
+          <button id="mtab-timeline" class="modal-tab" data-mtab="timeline" type="button">📋 Timeline 10 Slide (18:00–21:00)</button>
+        </div>
+        <button id="btn-close-modal" class="btn-light" type="button">✕ Đóng (Esc)</button>
+      </div>
+
+      <div id="modal-panel-cue" class="modal-body"></div>
+
+      <div id="modal-panel-timeline" class="modal-body" style="display: none;">
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+          <label style="font-size: 13px; font-weight: 700;">
+            ⏰ Giờ bắt đầu tiệc:
+            <select id="start-time" class="time-select">
+              <option value="17:30">17:30</option>
+              <option value="18:00" selected>18:00 (Chuẩn · 18:00–21:00)</option>
+              <option value="18:30">18:30</option>
+              <option value="19:00">19:00</option>
+            </select>
+          </label>
+          <span id="modal-total-span" style="font-size: 12.5px; font-weight: 700; color: var(--red-bright);">18:00 → 21:00 (180 phút)</span>
+        </div>
+        <div id="modal-tl-list" style="display: flex; flex-direction: column; gap: 8px;"></div>
       </div>
     </div>
-  </header>
-
-  <main class="container">
-    <!-- Control Strip -->
-    <section class="card control-bar">
-      <div class="control-group">
-        <label for="start-time" style="font-weight: 700; font-size: 13px;">⏰ Giờ bắt đầu tiệc:</label>
-        <select id="start-time" class="time-select">
-          <option value="17:30">17:30</option>
-          <option value="18:00" selected>18:00 (Tối Mùng 2 · Chuẩn)</option>
-          <option value="18:30">18:30</option>
-          <option value="19:00">19:00</option>
-        </select>
-        <span id="total-span" class="badge badge-red">18:00 → 21:00 (180 phút · 10 slide)</span>
-      </div>
-
-      <div class="control-group">
-        <span class="badge badge-gold">📍 Sân Nhà Thanh Tú · 07/02/2027</span>
-        <span class="badge badge-blue">⌨️ ← / → chuyển · F toàn màn hình</span>
-      </div>
-    </section>
-
-    <!-- VIEW 1: INTERACTIVE WIREFRAME SLIDE DECK -->
-    <section id="view-deck" class="deck-layout">
-      <!-- Left: 10-Slide Outline -->
-      <aside id="slide-nav" class="slide-nav" aria-label="Danh sách slide MC"></aside>
-
-      <!-- Right: Active Wireframe Slide + Fullscreen & Navigation -->
-      <div id="stage-wrap" class="stage-wrap">
-        <article id="slide-stage" class="slide-frame" aria-live="polite"></article>
-
-        <div class="stage-footer">
-          <div class="control-group">
-            <button id="btn-fullscreen" class="btn" type="button" title="Phóng to toàn màn hình (phím F)">⛶ Phóng to Fullscreen</button>
-          </div>
-
-          <div class="control-group">
-            <button id="btn-prev" class="btn" type="button">← Slide trước</button>
-            <span id="slide-counter" style="font-size: 13px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">1 / 10</span>
-            <button id="btn-next" class="btn btn-primary" type="button">Slide tiếp →</button>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- VIEW 2: FULL RUN-OF-SHOW TABLE -->
-    <section id="view-table" class="card hidden" style="overflow-x: auto;">
-      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
-        <div>
-          <h2 style="font-size: 17px; font-weight: 800;">📋 Bảng Khung Giờ Tổng Thể (Run-of-Show)</h2>
-          <p style="font-size: 13px; color: var(--muted);">Bấm vào bất kỳ dòng nào để nhảy thẳng vào Slide Wireframe tương ứng.</p>
-        </div>
-        <span id="table-total-badge" class="badge badge-green">Tổng: 150 phút</span>
-      </div>
-      <table class="overview-table">
-        <thead>
-          <tr>
-            <th>Slide</th>
-            <th>Khung giờ</th>
-            <th>Thời lượng</th>
-            <th>Mục chương trình &amp; TV hiển thị</th>
-            <th>Ý chính MC cần dẫn / Chống lố giờ</th>
-          </tr>
-        </thead>
-        <tbody id="overview-tbody"></tbody>
-      </table>
-    </section>
-  </main>
+  </div>
 
   <script>
     const slides = [
@@ -654,7 +561,6 @@
         audTitle: 'CHÚC MỪNG NĂM MỚI — ĐINH MÙI 2027',
         audSub: 'Chào mừng Đại Gia Đình sum họp Mùng 2 Tết tại Sân Nhà Thanh Tú · 18:00 – 21:00',
         audImages: ['assets/banner-2027.jpg', 'assets/ideas/poster-nhac-hoi-cho-2027.jpg'],
-        tvBlock: 'Hiển thị Banner Tết Đinh Mùi 2027 + Poster «Nhạc Hội Chợ» (7 anh em) + Nhạc xuân vui nhẹ nhàng.',
         mcQuote: '“Dạ con chào các cô các bác, anh chị em và các cháu! Hôm nay gia đình mình sum họp Mùng 2 đông đủ tại sân nhà Tú thế này là quý lắm rồi ạ!”',
         mcCues: [
           'Mời các cụ ngồi chỗ mát, dễ quan sát màn hình TV.',
@@ -672,7 +578,6 @@
         audTitle: 'HỌP MẶT ĐẠI GIA ĐÌNH 2027',
         audSub: 'Chúc Tết Đầu Năm · An Khang Thịnh Vượng · Vạn Sự Như Ý',
         audImages: ['assets/banner-2027.jpg'],
-        tvBlock: 'Slide tiêu đề «HỌP MẶT ĐẠI GIA ĐÌNH — MÙNG 2 TẾT ĐINH MÙI 2027 · SÂN NHÀ THANH TÚ».',
         mcQuote: '“Một năm qua ai cũng bận rộn, Tết là dịp gác lại hết để ngồi với nhau cho trọn tình gia đình. Con xin mời bác/cô đại diện gửi đôi lời chúc đầu năm ạ.”',
         mcCues: [
           'Mời 1 người lớn đại diện (Ban Cố Vấn) phát biểu ngắn gọn.',
@@ -689,7 +594,6 @@
         audTitle: 'NHẠC HỘI CHỢ MÙNG 2 TẾT 2027',
         audSub: 'Sân Khấu Bùng Nổ · Xiếc Hài «Sa Cơ – Thất Nghiệp» & Ca Sĩ «Anh 3 Ngọc Kê»',
         audImages: ['assets/ideas/poster-nhac-hoi-cho-2027.jpg'],
-        tvBlock: 'Phông nền Nhạc Hội Chợ + Bật đèn pha sân khấu (nhà Chú 10), tắt bớt đèn xung quanh.',
         mcQuote: '“Nhạc Hội Chợ Mùng 2 chính thức sáng đèn! Xin một tràng pháo tay thật lớn cho màn mở màn bùng nổ của các ca sĩ cây nhà lá vườn!”',
         mcCues: [
           'MC cosplay bựa dẫn nhập khuấy động đầu show.',
@@ -707,7 +611,6 @@
         audTitle: 'VINH DANH CÁC EM NHỎ 2027',
         audSub: 'Tiết Mục Múa · Bình Chọn Tranh Vẽ Tết · Trao Bằng Khen & Quà Dê Đinh Mùi',
         audImages: [],
-        tvBlock: 'Slide «VINH DANH CÁC EM NHỎ CHĂM NGOAN — HỌC GIỎI 2027» + Nhạc vui nhộn.',
         mcQuote: '“Giờ là sân khấu của các cháu! Mời các bé lên biểu diễn, giơ cao bức tranh Tết tự vẽ để cả nhà bình chọn và nhận bằng khen cùng gấu bông Dê lấy hên đầu năm nha!”',
         mcCues: [
           'Mời nhóm các cháu lên diễn tiết mục múa đã tập trước Tết.',
@@ -725,7 +628,6 @@
         audTitle: 'TRI ÂN & VINH DANH ĐẠI GIA ĐÌNH',
         audSub: 'Trao Quà Linh Vật Đinh Mùi 2027 · Chụp Ảnh Kỷ Niệm Sum Họp',
         audImages: [],
-        tvBlock: 'Slide «TRI ÂN & VINH DANH ĐẠI GIA ĐÌNH 2027» (12 linh vật Dê Đinh Mùi).',
         mcQuote: '“Con xin trân trọng mời đại diện các hộ lên nhận quà linh vật Đinh Mùi làm kỷ niệm và cả nhà mình cùng chụp một tấm ảnh đông đủ nhất ạ!”',
         mcCues: [
           'Trao quà linh vật vinh danh (kế thừa 12 linh vật từ 2026).',
@@ -742,7 +644,6 @@
         audTitle: 'PHIM NGẮN MÙNG 2 TẾT: «VỀ NHÀ»',
         audSub: '“Mùng 2 Tết, hãy về nhà, ngồi xuống bên ba mẹ, nói một lời yêu thương.”',
         audImages: ['assets/ideas/storyboard-ve-nha.png'],
-        tvBlock: 'Full màn hình TV nhà Tú: Phát video kịch «VỀ NHÀ» (6 cảnh — Minh: Toản, Người dẫn: Kiệt, Khoaitay Galaxy).',
         mcQuote: '“Tiếp theo là món quà đặc biệt anh em tự quay tặng cả nhà: vở kịch ngắn «VỀ NHÀ». Mời cả nhà tạm gác ly một chút để cùng xem nha!”',
         mcCues: [
           'Kiểm tra sẵn âm lượng TV & tắt bớt đèn sân cho dễ xem.',
@@ -760,7 +661,6 @@
         audTitle: 'MINIGAME · HÔ LÔ TÔ · GIẢI COSPLAY',
         audSub: 'Đố Vui Ngày Tết · Bốc Thăm Quà Cho Bé · Hô Lô Tô Lấy Hên Đầu Năm',
         audImages: [],
-        tvBlock: 'Bảng dò số Lô Tô / Slide câu hỏi Đố Vui Tết + Danh sách giải thưởng lấy hên.',
         mcQuote: '“Giờ mình lên lại không khí tưng bừng nha cả nhà! Có đố vui, bốc thăm quà cho bé, Hô Lô Tô đầu năm và công bố giải Cosplay lấy hên!”',
         mcCues: [
           '10p: Đố vui ngày Tết + bốc thăm quà cho trẻ con.',
@@ -774,13 +674,14 @@
         phase: 'Tự do',
         duration: 45,
         emoji: '🍻',
+        isKaraoke: true,
         title: 'Khai Tiệc «Chill» & Văn Nghệ Karaoke Tự Do',
-        audTitle: 'CHÚC SỨC KHỎE & KARAOKE TỰ DO',
-        audSub: 'Nâng Ly Đầu Xuân · Giao Lưu Văn Nghệ Cùng Đại Gia Đình',
+        audTitle: 'KARAOKE TỰ DO — MÙNG 2 TẾT 2027',
+        audSub: 'Tìm tên bài hát hoặc dán link YouTube để hát trực tiếp trên màn hình TV',
         audImages: [],
-        tvBlock: 'Chuyển TV sang Karaoke / Slideshow ảnh gia đình chạy nền.',
-        mcQuote: '“Giờ chương trình xin phép… giải tán có kiểm soát 😄 Cô bác, anh chị em ăn uống tự nhiên, ai muốn hát cứ cầm mic không cần đăng ký ạ!”',
+        mcQuote: '“Giờ chương trình xin phép… giải tán có kiểm soát 😄 Cô bác, anh chị em ăn uống tự nhiên, ai muốn hát cứ gõ tên bài lên TV cầm mic hát ngay nha!”',
         mcCues: [
+          'Mặc định đã mở sẵn Karaoke Con Bướm Xuân — có thể tìm bài khác hoặc dán link YouTube.',
           'MC buông mic mềm, chỉ hỗ trợ chọn bài & gọi người hát.',
           'Hậu cần lên mồi tăng sau, bổ sung bia đá & nước ngọt.'
         ],
@@ -795,7 +696,6 @@
         audTitle: 'PHÁO HOA ĐÓN XUÂN ĐINH MÙI 2027',
         audSub: 'Rực Rỡ Đầu Năm · Bình An & Hạnh Phúc Trọn Vẹn',
         audImages: [],
-        tvBlock: 'Slide đếm ngược 5–4–3–2–1 & hiệu ứng pháo hoa.',
         mcQuote: '“Mời cả nhà cùng ra khoảng sân thoáng xem màn pháo hoa chúc mừng năm mới Đinh Mùi 2027 — các bé đứng cùng ba mẹ cho an toàn nha!”',
         mcCues: [
           'Kiểm tra khoảng trống an toàn trên sân nhà Tú.',
@@ -812,7 +712,6 @@
         audTitle: 'CẢM ƠN ĐẠI GIA ĐÌNH — HẸN MÙNG 2 NĂM SAU!',
         audSub: 'Chúc Cô Bác Mạnh Khỏe · Anh Chị Em Bình An · Các Cháu Hay Ăn Chóng Lớn',
         audImages: ['assets/banner-2027.jpg'],
-        tvBlock: 'Phát video After-Credit 0:42 («ĐẠI GIA ĐÌNH NHỎ · Cảm ơn cả nhà · Mùng 2 Tết Đinh Mùi 2027»).',
         mcQuote: '“Trước khi tan tiệc, con xin chúc các cô bác mạnh khỏe, anh chị em bình an thuận lợi, các cháu ngoan ngoãn học giỏi. Cảm ơn cả nhà đã sum họp đông đủ!”',
         mcCues: [
           'Phát video After-Credit trên TV làm điểm kết đẹp lúc 21:00.',
@@ -823,22 +722,33 @@
     ];
 
     let activeIdx = 0;
+    let karaState = {
+      query: 'https://www.youtube.com/watch?v=5Ysy32eAW7E',
+      videoId: '5Ysy32eAW7E',
+      videoTitle: 'Karaoke Con Bướm Xuân — Hồ Quang Hiếu [Beat Chuẩn]',
+      autoplay: false,
+      results: [],
+      status: '🎤 Mặc định: Karaoke Con Bướm Xuân — Hồ Quang Hiếu [Beat Chuẩn]'
+    };
+
+    const KARA_PRESETS = [
+      'Con Bướm Xuân karaoke',
+      'Ngày Xuân Long Phụng Sum Vầy karaoke',
+      'Tết Đong Đầy karaoke',
+      'Xuân Đã Về karaoke',
+      'Nắng Có Còn Xuân karaoke'
+    ];
 
     function parseTimeToMins(hhmm) {
       const [h, m] = hhmm.split(':').map(Number);
       return h * 60 + m;
     }
-
     function formatMins(totalMins) {
-      const wrapped = ((totalMins % 1440) + 1440) % 1440;
-      const h = Math.floor(wrapped / 60);
-      const m = wrapped % 60;
-      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+      const w = ((totalMins % 1440) + 1440) % 1440;
+      return `${String(Math.floor(w / 60)).padStart(2, '0')}:${String(w % 60).padStart(2, '0')}`;
     }
-
     function computeSchedule() {
-      const startMins = parseTimeToMins(document.getElementById('start-time').value);
-      let cursor = startMins;
+      let cursor = parseTimeToMins(document.getElementById('start-time').value);
       return slides.map((s) => {
         const start = formatMins(cursor);
         cursor += s.duration;
@@ -847,170 +757,306 @@
       });
     }
 
-    function renderAll() {
+    function extractYouTubeId(input) {
+      const trimmed = input.trim();
+      if (/^[a-zA-Z0-9_-]{11}$/.test(trimmed)) return trimmed;
+      try {
+        const u = new URL(trimmed);
+        if (u.hostname.includes('youtu.be')) {
+          const id = u.pathname.replace('/', '').slice(0, 11);
+          if (/^[a-zA-Z0-9_-]{11}$/.test(id)) return id;
+        }
+        if (u.hostname.includes('youtube.com')) {
+          const v = u.searchParams.get('v');
+          if (v && /^[a-zA-Z0-9_-]{11}$/.test(v)) return v;
+          const m = u.pathname.match(/\/(?:embed|shorts|live)\/([a-zA-Z0-9_-]{11})/);
+          if (m) return m[1];
+        }
+      } catch {}
+      return null;
+    }
+
+    async function searchYouTubeKaraoke(rawQuery) {
+      const q = rawQuery.trim();
+      if (!q) return;
+      karaState.query = q;
+
+      const directId = extractYouTubeId(q);
+      if (directId) {
+        karaState.videoId = directId;
+        karaState.videoTitle = 'Video YouTube đã chọn';
+        karaState.autoplay = true;
+        karaState.status = `▶ Đang phát từ link YouTube (${directId})`;
+        renderSlide();
+        return;
+      }
+
+      const searchTerm = /karaoke/i.test(q) ? q : `${q} karaoke`;
+      karaState.status = `⏳ Đang tìm «${searchTerm}» trên YouTube...`;
+      karaState.results = [];
+      renderSlide();
+
+      const endpoints = [
+        {
+          url: `https://pipedapi.kavin.rocks/search?q=${encodeURIComponent(searchTerm)}&filter=videos`,
+          parse: (d) => (d.items || []).map((it) => {
+            const id = (it.url || '').split('v=')[1]?.slice(0, 11);
+            return id ? { id, title: it.title || 'Karaoke', author: it.uploaderName || '', thumb: it.thumbnail || `https://i.ytimg.com/vi/${id}/mqdefault.jpg` } : null;
+          }).filter(Boolean)
+        },
+        {
+          url: `https://pipedapi.adminforge.de/search?q=${encodeURIComponent(searchTerm)}&filter=videos`,
+          parse: (d) => (d.items || []).map((it) => {
+            const id = (it.url || '').split('v=')[1]?.slice(0, 11);
+            return id ? { id, title: it.title || 'Karaoke', author: it.uploaderName || '', thumb: it.thumbnail || `https://i.ytimg.com/vi/${id}/mqdefault.jpg` } : null;
+          }).filter(Boolean)
+        },
+        {
+          url: `https://inv.nadeko.net/api/v1/search?q=${encodeURIComponent(searchTerm)}&type=video`,
+          parse: (d) => (Array.isArray(d) ? d : []).map((it) => it.videoId ? {
+            id: it.videoId,
+            title: it.title || 'Karaoke',
+            author: it.author || '',
+            thumb: `https://i.ytimg.com/vi/${it.videoId}/mqdefault.jpg`
+          } : null).filter(Boolean)
+        }
+      ];
+
+      for (const ep of endpoints) {
+        try {
+          const ctrl = new AbortController();
+          const tid = setTimeout(() => ctrl.abort(), 5000);
+          const res = await fetch(ep.url, { signal: ctrl.signal });
+          clearTimeout(tid);
+          if (!res.ok) continue;
+          const json = await res.json();
+          const items = ep.parse(json).slice(0, 6);
+          if (items.length > 0) {
+            karaState.results = items;
+            karaState.status = `✅ Tìm thấy ${items.length} bài — bấm chọn để phát ngay:`;
+            renderSlide();
+            return;
+          }
+        } catch {}
+      }
+
+      karaState.status = `⚠️ Máy chủ tìm kiếm tạm bận — copy link YouTube dán vào ô trên để phát ngay!`;
+      renderSlide();
+    }
+
+    function exitYtFullscreen() {
+      document.querySelectorAll('.kara-player.is-yt-fullscreen').forEach((el) => el.classList.remove('is-yt-fullscreen'));
+      if (document.fullscreenElement && document.fullscreenElement.classList.contains('kara-player') && document.exitFullscreen) {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    function renderSlide() {
       const scheduled = computeSchedule();
-      const totalDur = slides.reduce((a, b) => a + b.duration, 0);
-      const first = scheduled[0];
-      const last = scheduled[scheduled.length - 1];
-
-      document.getElementById('total-span').textContent = `${first.start} → ${last.end} (${totalDur} phút · ${slides.length} slide)`;
-      document.getElementById('table-total-badge').textContent = `Tổng: ${totalDur} phút (${first.start} – ${last.end})`;
-
-      // Sidebar
-      const nav = document.getElementById('slide-nav');
-      nav.innerHTML = scheduled.map((s, idx) => `
-        <button class="nav-item${idx === activeIdx ? ' active' : ''}" data-idx="${idx}" type="button">
-          <span class="nav-num">${s.num}</span>
-          <div style="min-width: 0;">
-            <div class="nav-title">${s.emoji} ${s.title}</div>
-            <div class="nav-time">${s.start} – ${s.end} · ${s.duration}p</div>
-          </div>
-        </button>
-      `).join('');
-
-      nav.querySelectorAll('.nav-item').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          activeIdx = Number(btn.dataset.idx);
-          renderAll();
-        });
-      });
-
-      // Active Wireframe Stage (MC view in normal mode + clean Audience TV view in Fullscreen mode)
       const cur = scheduled[activeIdx];
-      const audMediaHtml = cur.audImages && cur.audImages.length
-        ? `<div class="aud-media${cur.audImages.length === 1 ? ' single' : ''}">${cur.audImages.map((src) => `<img src="${src}" alt="${cur.audTitle}" />`).join('')}</div>`
-        : '';
+      document.getElementById('slide-counter').textContent = `${cur.num} / ${slides.length}`;
 
-      document.getElementById('slide-counter').textContent = `${activeIdx + 1} / ${slides.length}`;
-      document.getElementById('slide-stage').innerHTML = `
-        <div class="slide-top mc-only">
-          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
-            <span class="wf-tag">WIREFRAME SLIDE ${cur.num}</span>
-            <span class="badge badge-purple">${cur.phase}</span>
-          </div>
-          <span class="slide-clock">⏰ ${cur.start} – ${cur.end} (${cur.duration} phút)</span>
-        </div>
+      const canvas = document.getElementById('tv-canvas');
 
-        <div class="slide-body mc-only">
-          <div class="wf-box">
-            <div class="wf-box-label">📺 Khung hiển thị trên màn hình TV</div>
-            <h1 class="slide-title">${cur.emoji} ${cur.title}</h1>
-            <div class="wf-visual-placeholder">
-              <span class="big-emoji">${cur.emoji}</span>
-              <strong>[ Khung nội dung trình chiếu ]</strong>
-              <span>${cur.tvBlock}</span>
+      if (cur.isKaraoke) {
+        const autoParam = karaState.autoplay ? '1' : '0';
+        const ytFallbackUrl = `https://www.youtube.com/results?search_query=${encodeURIComponent(karaState.query || 'karaoke nhạc xuân tết')}`;
+        const statusHtml = karaState.status.includes('tạm bận')
+          ? `${karaState.status} <a href="${ytFallbackUrl}" target="_blank" rel="noopener noreferrer">Tìm nhanh YouTube ↗</a>`
+          : karaState.status;
+
+        const resultsHtml = karaState.results.length
+          ? `<div class="kara-results">${karaState.results.map((r) => `
+              <div class="kara-item" data-yt-id="${r.id}" data-yt-title="${r.title.replace(/"/g, '&quot;')}">
+                <img class="kara-thumb" src="${r.thumb}" alt="" />
+                <div style="flex: 1; min-width: 0;">
+                  <div class="kara-item-title">${r.title}</div>
+                  <div class="kara-item-sub">${r.author || 'YouTube'} · Bấm phát ▶</div>
+                </div>
+              </div>`).join('')}</div>`
+          : '';
+
+        canvas.innerHTML = `
+          <span class="aud-kicker">🎤 Karaoke Tự Do · Mùng 2 Tết Đinh Mùi 2027</span>
+          <h1 class="aud-title" style="font-size: clamp(24px, 3vw, 38px);">${cur.audTitle}</h1>
+          <div class="kara-wrap">
+            <div class="kara-grid">
+              <div class="kara-col">
+                <div class="kara-player">
+                  <iframe src="https://www.youtube.com/embed/${karaState.videoId}?autoplay=${autoParam}&mute=0&rel=0&playsinline=1" title="YouTube Karaoke" referrerpolicy="strict-origin-when-cross-origin" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen" allowfullscreen></iframe>
+                  <button class="yt-fs-exit" type="button" data-yt-fs-exit>✕ Thoát Video Fullscreen</button>
+                </div>
+                <div class="kara-player-actions">
+                  <span class="kara-status">🔊 Bấm Play trên video để hát có tiếng đầy đủ</span>
+                  <button class="glass-btn gold" type="button" data-kara-ytfs>⛶ Xem YouTube Fullscreen</button>
+                </div>
+              </div>
+              <div class="kara-col">
+                <form class="kara-search-row" id="kara-form">
+                  <input class="kara-input" type="text" value="${karaState.query.replace(/"/g, '&quot;')}" placeholder="Gõ tên bài karaoke hoặc dán link YouTube..." aria-label="Tìm bài karaoke YouTube" />
+                  <button class="glass-btn gold" type="submit">🔍 Tìm</button>
+                </form>
+                <div class="kara-chips">
+                  ${KARA_PRESETS.map((p) => `<button class="kara-chip" type="button" data-kara-preset="${p}">${p.replace(' karaoke', '')}</button>`).join('')}
+                </div>
+                <div class="kara-status">${statusHtml}</div>
+                ${resultsHtml}
+              </div>
             </div>
           </div>
+        `;
 
-          <div class="mc-cue">
-            <div class="wf-box-label" style="color: var(--gold);">🎤 Gợi ý MC dẫn dắt (Lean-in)</div>
-            <div class="mc-quote">${cur.mcQuote}</div>
-            <ul class="mc-bullets">
-              ${cur.mcCues.map((c) => `<li>${c}</li>`).join('')}
-            </ul>
-            <div class="mc-warn">${cur.guard}</div>
-          </div>
-        </div>
-
-        <!-- Clean Audience-Only TV Slide (shown exclusively in Fullscreen mode) -->
-        <div class="audience-view">
+        document.getElementById('kara-form').addEventListener('submit', (e) => {
+          e.preventDefault();
+          const val = e.target.querySelector('.kara-input')?.value || '';
+          searchYouTubeKaraoke(val);
+        });
+        canvas.querySelectorAll('[data-kara-preset]').forEach((btn) => {
+          btn.addEventListener('click', () => searchYouTubeKaraoke(btn.dataset.karaPreset));
+        });
+        canvas.querySelectorAll('[data-yt-id]').forEach((item) => {
+          item.addEventListener('click', () => {
+            karaState.videoId = item.dataset.ytId;
+            karaState.videoTitle = item.dataset.ytTitle || 'Karaoke';
+            karaState.autoplay = true;
+            karaState.status = `▶ Đang phát: ${karaState.videoTitle}`;
+            renderSlide();
+          });
+        });
+        canvas.querySelector('[data-kara-ytfs]')?.addEventListener('click', async () => {
+          const playerEl = canvas.querySelector('.kara-player');
+          if (!playerEl) return;
+          playerEl.classList.add('is-yt-fullscreen');
+          try { if (playerEl.requestFullscreen) await playerEl.requestFullscreen(); } catch {}
+        });
+        canvas.querySelector('[data-yt-fs-exit]')?.addEventListener('click', exitYtFullscreen);
+      } else {
+        const audMediaHtml = cur.audImages && cur.audImages.length
+          ? `<div class="aud-media${cur.audImages.length === 1 ? ' single' : ''}">${cur.audImages.map((src) => `<img src="${src}" alt="${cur.audTitle}" />`).join('')}</div>`
+          : '';
+        canvas.innerHTML = `
           <span class="aud-kicker">🧧 Mùng 2 Tết Đinh Mùi 2027 · Sân Nhà Thanh Tú</span>
           ${cur.audImages && cur.audImages.length ? '' : `<div class="aud-emoji">${cur.emoji}</div>`}
           <h1 class="aud-title">${cur.audTitle}</h1>
           <p class="aud-sub">${cur.audSub}</p>
           ${audMediaHtml}
+        `;
+      }
+
+      renderModalContent();
+    }
+
+    function renderModalContent() {
+      const scheduled = computeSchedule();
+      const cur = scheduled[activeIdx];
+      const totalDur = slides.reduce((a, b) => a + b.duration, 0);
+
+      // Panel 1: MC Cue for Current Slide
+      document.getElementById('modal-panel-cue').innerHTML = `
+        <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px;">
+          <h2 style="font-size: 17px; font-weight: 800;">Slide ${cur.num}: ${cur.emoji} ${cur.title}</h2>
+          <span class="tl-time">⏰ ${cur.start} – ${cur.end} (${cur.duration} phút)</span>
         </div>
+        <div class="mc-quote">${cur.mcQuote}</div>
+        <ul class="mc-bullets">
+          ${cur.mcCues.map((c) => `<li>${c}</li>`).join('')}
+        </ul>
+        <div class="mc-warn">${cur.guard}</div>
       `;
 
-      // Overview Table
-      const tbody = document.getElementById('overview-tbody');
-      tbody.innerHTML = scheduled.map((s, idx) => `
-        <tr data-idx="${idx}">
-          <td class="mono">#${s.num}</td>
-          <td class="mono" style="color: var(--accent);">${s.start} – ${s.end}</td>
-          <td class="mono">${s.duration} phút</td>
-          <td>
-            <strong>${s.emoji} ${s.title}</strong>
-            <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">${s.tvBlock}</div>
-          </td>
-          <td>
-            <div style="font-size: 12.5px; color: var(--text);">${s.mcCues[0]}</div>
-            <div style="font-size: 12px; color: var(--accent); margin-top: 3px;">${s.guard}</div>
-          </td>
-        </tr>
+      // Panel 2: Full 10-Slide Timeline
+      document.getElementById('modal-total-span').textContent = `${scheduled[0].start} → ${scheduled[scheduled.length - 1].end} (${totalDur} phút)`;
+      const list = document.getElementById('modal-tl-list');
+      list.innerHTML = scheduled.map((s, idx) => `
+        <button class="tl-row${idx === activeIdx ? ' active' : ''}" data-jump="${idx}" type="button">
+          <div style="min-width: 0;">
+            <div style="font-size: 13.5px; font-weight: 700; color: var(--text);">#${s.num} · ${s.emoji} ${s.title}</div>
+            <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">${s.guard}</div>
+          </div>
+          <span class="tl-time">${s.start} – ${s.end} (${s.duration}p)</span>
+        </button>
       `).join('');
 
-      tbody.querySelectorAll('tr').forEach((tr) => {
-        tr.addEventListener('click', () => {
-          activeIdx = Number(tr.dataset.idx);
-          setViewMode('deck');
-          renderAll();
+      list.querySelectorAll('[data-jump]').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeIdx = Number(btn.dataset.jump);
+          closeModal();
+          renderSlide();
         });
       });
     }
 
-    function setViewMode(mode) {
-      const isDeck = mode === 'deck';
-      document.getElementById('view-deck').classList.toggle('hidden', !isDeck);
-      document.getElementById('view-table').classList.toggle('hidden', isDeck);
-      document.getElementById('btn-mode-deck').classList.toggle('active', isDeck);
-      document.getElementById('btn-mode-table').classList.toggle('active', !isDeck);
+    // Modal Controls
+    const modal = document.getElementById('mc-modal');
+    function openModal(tab = 'cue') {
+      modal.classList.remove('hidden');
+      setModalTab(tab);
+    }
+    function closeModal() {
+      modal.classList.add('hidden');
+    }
+    function setModalTab(tab) {
+      document.querySelectorAll('.modal-tab').forEach((b) => b.classList.toggle('active', b.dataset.mtab === tab));
+      document.getElementById('modal-panel-cue').style.display = tab === 'cue' ? 'flex' : 'none';
+      document.getElementById('modal-panel-timeline').style.display = tab === 'timeline' ? 'flex' : 'none';
     }
 
-    document.getElementById('btn-mode-deck').addEventListener('click', () => setViewMode('deck'));
-    document.getElementById('btn-mode-table').addEventListener('click', () => setViewMode('table'));
-    document.getElementById('start-time').addEventListener('change', renderAll);
+    document.getElementById('btn-mc-modal').addEventListener('click', () => openModal('cue'));
+    document.getElementById('btn-close-modal').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.querySelectorAll('.modal-tab').forEach((b) => b.addEventListener('click', () => setModalTab(b.dataset.mtab)));
+    document.getElementById('start-time').addEventListener('change', renderModalContent);
 
+    // Slide Navigation
     document.getElementById('btn-prev').addEventListener('click', () => {
       activeIdx = (activeIdx - 1 + slides.length) % slides.length;
-      renderAll();
+      renderSlide();
     });
     document.getElementById('btn-next').addEventListener('click', () => {
       activeIdx = (activeIdx + 1) % slides.length;
-      renderAll();
+      renderSlide();
     });
 
-    // Fullscreen toggle (native Fullscreen API + reliable CSS fallback for iOS/webviews)
-    const stageWrap = document.getElementById('stage-wrap');
-    const fsBtn = document.getElementById('btn-fullscreen');
-    function setFullscreenState(active) {
-      stageWrap.classList.toggle('is-fullscreen', active);
-      fsBtn.textContent = active ? '✕ Thoát Fullscreen' : '⛶ Phóng to Fullscreen';
-    }
-    async function toggleFullscreen() {
-      const entering = !stageWrap.classList.contains('is-fullscreen') && !document.fullscreenElement;
-      setFullscreenState(entering);
+    // Browser OS Fullscreen
+    const osFsBtn = document.getElementById('btn-os-fullscreen');
+    async function toggleOsFullscreen() {
       try {
-        if (entering && stageWrap.requestFullscreen) {
-          await stageWrap.requestFullscreen();
-        } else if (!entering && document.fullscreenElement && document.exitFullscreen) {
+        if (!document.fullscreenElement) {
+          await document.documentElement.requestFullscreen();
+        } else {
           await document.exitFullscreen();
         }
-      } catch {
-        // Fallback .is-fullscreen already active cleanly
-      }
+      } catch {}
     }
-    fsBtn.addEventListener('click', toggleFullscreen);
+    osFsBtn.addEventListener('click', toggleOsFullscreen);
     document.addEventListener('fullscreenchange', () => {
-      setFullscreenState(Boolean(document.fullscreenElement));
+      osFsBtn.textContent = document.fullscreenElement ? '✕ Thoát Fullscreen' : '⛶ Fullscreen';
     });
 
+    // Keyboard shortcuts
     document.addEventListener('keydown', (e) => {
       if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
       if (e.key === 'ArrowRight') {
         activeIdx = (activeIdx + 1) % slides.length;
-        renderAll();
+        renderSlide();
       } else if (e.key === 'ArrowLeft') {
         activeIdx = (activeIdx - 1 + slides.length) % slides.length;
-        renderAll();
+        renderSlide();
+      } else if (e.key === 'm' || e.key === 'M') {
+        if (modal.classList.contains('hidden')) openModal('cue');
+        else closeModal();
       } else if (e.key === 'f' || e.key === 'F') {
-        toggleFullscreen();
-      } else if (e.key === 'Escape' && stageWrap.classList.contains('is-fullscreen')) {
-        setFullscreenState(false);
+        toggleOsFullscreen();
+      } else if (e.key === 'Escape') {
+        if (document.querySelector('.kara-player.is-yt-fullscreen')) {
+          exitYtFullscreen();
+        } else if (!modal.classList.contains('hidden')) {
+          closeModal();
+        }
       }
     });
 
-    renderAll();
+    renderSlide();
   </script>
 </body>
 </html>
