@@ -59,31 +59,34 @@
       position: relative;
     }
 
-    /* Single Discreet Settings Button in Top-Right Corner */
+    /* Single Discreet 2027 Settings Button in Top-Right Corner */
     .settings-fab {
       position: fixed;
       top: 16px;
       right: 18px;
       z-index: 40;
-      width: 42px;
-      height: 42px;
-      border-radius: 50%;
-      border: 1px solid rgba(255, 255, 255, 0.26);
+      padding: 7px 14px;
+      border-radius: 999px;
+      border: 1px solid rgba(251, 191, 36, 0.4);
       background: rgba(15, 23, 42, 0.45);
       backdrop-filter: blur(8px);
-      color: #fef3c7;
-      font-size: 19px;
-      display: grid;
-      place-items: center;
+      color: #fde68a;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
-      opacity: 0.45;
+      opacity: 0.55;
       transition: opacity 0.2s ease, transform 0.2s ease, background 0.2s ease;
     }
     .settings-fab:hover {
       opacity: 1;
-      background: rgba(15, 23, 42, 0.82);
-      border-color: rgba(251, 191, 36, 0.75);
-      transform: rotate(25deg);
+      background: rgba(15, 23, 42, 0.85);
+      border-color: rgba(251, 191, 36, 0.85);
+      transform: scale(1.05);
     }
 
     .glass-btn {
@@ -435,8 +438,8 @@
   </style>
 </head>
 <body>
-  <!-- Single Discreet Settings Button -->
-  <button id="btn-settings" class="settings-fab" type="button" title="Cài đặt, điều hướng &amp; Timeline (phím M)" aria-label="Mở cài đặt &amp; Timeline">⚙️</button>
+  <!-- Single Discreet 2027 Settings Button -->
+  <button id="btn-settings" class="settings-fab" type="button" title="Cài đặt, điều hướng &amp; Timeline (phím M)" aria-label="Mở cài đặt &amp; Timeline">2027</button>
 
   <!-- Pure Full-Viewport Audience TV Stage -->
   <main class="tv-stage">
