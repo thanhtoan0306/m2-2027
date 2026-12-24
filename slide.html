@@ -1,0 +1,998 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Slide MC &amp; Khung Giờ Chương Trình — Mùng 2 Tết 2027</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.12);
+      --wire: rgba(15, 23, 42, 0.22);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #dc2626;
+      --accent-soft: rgba(220, 38, 38, 0.09);
+      --gold: #d97706;
+      --gold-soft: rgba(217, 119, 6, 0.11);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.11);
+      --blue: #0284c7;
+      --blue-soft: rgba(2, 132, 199, 0.11);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.11);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.05);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      font-size: 14px;
+      padding-bottom: 56px;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface) 90%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 10px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 15px;
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--accent-soft);
+      font-size: 18px;
+    }
+    .brand-sub {
+      display: block;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      line-height: 1.2;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover { border-color: var(--accent); color: var(--accent); }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .btn-primary:hover { opacity: 0.92; color: #ffffff; }
+    .btn.active {
+      background: var(--text);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Container */
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 20px 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      box-shadow: var(--shadow);
+    }
+    .hidden { display: none !important; }
+
+    /* Control Strip (Start Time + Total Duration + View Mode) */
+    .control-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .control-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+    .time-select {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 700;
+      padding: 6px 10px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+    }
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-red { background: var(--accent-soft); color: var(--accent); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+
+    /* Main Deck Layout: Sidebar + Active Wireframe Stage */
+    .deck-layout {
+      display: grid;
+      grid-template-columns: 310px minmax(0, 1fr);
+      gap: 18px;
+      align-items: start;
+    }
+    @media (max-width: 900px) {
+      .deck-layout { grid-template-columns: 1fr; }
+    }
+
+    /* Slide List Sidebar */
+    .slide-nav {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 12px;
+      box-shadow: var(--shadow);
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      max-height: 76vh;
+      overflow-y: auto;
+    }
+    .nav-item {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 10px;
+      padding: 9px 11px;
+      cursor: pointer;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      transition: all 0.15s ease;
+      font-family: inherit;
+    }
+    .nav-item:hover { background: var(--surface-alt); }
+    .nav-item.active {
+      background: var(--accent-soft);
+      border-color: rgba(220, 38, 38, 0.28);
+    }
+    .nav-num {
+      width: 24px;
+      height: 24px;
+      border-radius: 7px;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--surface-alt);
+      color: var(--muted);
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+    .nav-item.active .nav-num {
+      background: var(--accent);
+      color: #ffffff;
+    }
+    .nav-title {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text);
+      line-height: 1.3;
+    }
+    .nav-time {
+      font-size: 11.5px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+      margin-top: 2px;
+    }
+
+    /* Wireframe Slide Stage (16:9 TV Preview + MC Cue Panel) */
+    .stage-wrap {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .slide-frame {
+      background: var(--surface);
+      border: 2px dashed var(--wire);
+      border-radius: 18px;
+      padding: 24px 28px;
+      min-height: 410px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      position: relative;
+      box-shadow: var(--shadow);
+      background-image: radial-gradient(rgba(15, 23, 42, 0.05) 1px, transparent 1px);
+      background-size: 18px 18px;
+    }
+    .wf-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      padding: 3px 9px;
+      border-radius: 6px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--wire);
+      color: var(--muted);
+    }
+    .slide-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .slide-clock {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 13px;
+      font-weight: 800;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+    .slide-body {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+    @media (max-width: 720px) {
+      .slide-body { grid-template-columns: 1fr; }
+    }
+    .wf-box {
+      background: var(--surface);
+      border: 1.5px dashed var(--wire);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .wf-box-label {
+      font-size: 11px;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .slide-title {
+      font-size: clamp(20px, 2.6vw, 26px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      line-height: 1.25;
+    }
+    .wf-visual-placeholder {
+      flex: 1;
+      min-height: 120px;
+      border-radius: 10px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--wire);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 14px;
+      color: var(--muted);
+      font-size: 13px;
+      gap: 6px;
+    }
+    .wf-visual-placeholder .big-emoji { font-size: 32px; }
+
+    /* MC Cue Card */
+    .mc-cue {
+      background: var(--gold-soft);
+      border: 1px solid rgba(217, 119, 6, 0.28);
+      border-radius: 14px;
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .mc-quote {
+      background: var(--surface);
+      border-left: 3px solid var(--gold);
+      padding: 10px 12px;
+      border-radius: 0 10px 10px 0;
+      font-style: italic;
+      font-size: 13.5px;
+      color: var(--text);
+    }
+    .mc-bullets {
+      padding-left: 18px;
+      font-size: 13px;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+    .mc-warn {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--surface);
+      padding: 7px 10px;
+      border-radius: 8px;
+      border: 1px dashed rgba(220, 38, 38, 0.35);
+    }
+
+    /* Audience Fullscreen View (hidden in normal MC wireframe mode) */
+    .audience-view {
+      display: none;
+    }
+
+    /* Fullscreen Slide Mode — AUDIENCE ONLY (no MC notes/cues) */
+    .stage-wrap:fullscreen,
+    .stage-wrap:-webkit-full-screen {
+      background: linear-gradient(135deg, #7f1d1d 0%, #991b1b 45%, #450a0a 100%);
+      padding: 28px 40px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      height: 100vh;
+      width: 100vw;
+      gap: 16px;
+    }
+    .stage-wrap:fullscreen .slide-frame,
+    .stage-wrap:-webkit-full-screen .slide-frame {
+      flex: 1;
+      min-height: 0;
+      padding: 40px 56px;
+      background: radial-gradient(circle at top right, rgba(251, 191, 36, 0.16), transparent 55%),
+                  radial-gradient(circle at bottom left, rgba(251, 191, 36, 0.12), transparent 50%),
+                  rgba(15, 23, 42, 0.25);
+      border: 2px solid rgba(251, 191, 36, 0.45);
+      border-radius: 24px;
+      color: #fef3c7;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+    }
+    .stage-wrap:fullscreen .mc-only,
+    .stage-wrap:-webkit-full-screen .mc-only {
+      display: none !important;
+    }
+    .stage-wrap:fullscreen .audience-view,
+    .stage-wrap:-webkit-full-screen .audience-view {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      width: 100%;
+      max-width: 1120px;
+      margin: auto;
+    }
+    .aud-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 20px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(251, 191, 36, 0.18);
+      border: 1px solid rgba(251, 191, 36, 0.5);
+      color: #fde68a;
+    }
+    .aud-emoji {
+      font-size: 64px;
+      line-height: 1;
+    }
+    .aud-title {
+      font-size: clamp(34px, 4.8vw, 62px);
+      font-weight: 900;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+      color: #ffffff;
+      text-shadow: 0 4px 24px rgba(0, 0, 0, 0.35);
+    }
+    .aud-sub {
+      font-size: clamp(18px, 2.2vw, 26px);
+      font-weight: 500;
+      color: #fde68a;
+      max-width: 860px;
+      line-height: 1.45;
+    }
+    .aud-media {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 20px;
+      max-height: 36vh;
+      width: 100%;
+    }
+    .aud-media img {
+      max-height: 34vh;
+      max-width: 48%;
+      border-radius: 16px;
+      border: 2px solid rgba(251, 191, 36, 0.55);
+      box-shadow: 0 14px 36px rgba(0, 0, 0, 0.45);
+      object-fit: contain;
+    }
+    .aud-media.single img {
+      max-width: 78%;
+    }
+    .stage-wrap:fullscreen .stage-footer,
+    .stage-wrap:-webkit-full-screen .stage-footer {
+      background: rgba(15, 23, 42, 0.55);
+      border-color: rgba(255, 255, 255, 0.18);
+      color: #f8fafc;
+      opacity: 0.32;
+      transition: opacity 0.2s ease;
+    }
+    .stage-wrap:fullscreen .stage-footer:hover,
+    .stage-wrap:-webkit-full-screen .stage-footer:hover {
+      opacity: 1;
+    }
+    .stage-wrap:fullscreen .stage-footer .btn:not(.btn-primary),
+    .stage-wrap:-webkit-full-screen .stage-footer .btn:not(.btn-primary) {
+      background: rgba(255, 255, 255, 0.12);
+      border-color: rgba(255, 255, 255, 0.25);
+      color: #ffffff;
+    }
+
+    /* Footer Controls (Fullscreen + Prev/Next) */
+    .stage-footer {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 12px 16px;
+      box-shadow: var(--shadow);
+    }
+
+    /* Run-of-Show Overview Table (All 10 Slides) */
+    .overview-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13.5px;
+    }
+    .overview-table th,
+    .overview-table td {
+      padding: 11px 10px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+      vertical-align: top;
+    }
+    .overview-table th {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+      background: var(--surface-alt);
+    }
+    .overview-table tr:hover td { background: var(--surface-alt); cursor: pointer; }
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      white-space: nowrap;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html#2027">
+        <span class="brand-icon">🎬</span>
+        <div>
+          Slide MC &amp; Khung Giờ — Mùng 2 Tết 2027
+          <span class="brand-sub">Wireframe dẫn chương trình · Chống lố giờ các tiết mục</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <a class="btn" href="index.html#2027">← Trang chính</a>
+        <a class="btn" href="y-tuong.html">💡 Kho Ý Tưởng</a>
+        <button id="btn-mode-deck" class="btn active" type="button">🖥️ Chế độ Slide</button>
+        <button id="btn-mode-table" class="btn" type="button">📋 Bảng tổng giờ</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Control Strip -->
+    <section class="card control-bar">
+      <div class="control-group">
+        <label for="start-time" style="font-weight: 700; font-size: 13px;">⏰ Giờ bắt đầu tiệc:</label>
+        <select id="start-time" class="time-select">
+          <option value="17:30">17:30</option>
+          <option value="18:00" selected>18:00 (Tối Mùng 2 · Chuẩn)</option>
+          <option value="18:30">18:30</option>
+          <option value="19:00">19:00</option>
+        </select>
+        <span id="total-span" class="badge badge-red">18:00 → 21:00 (180 phút · 10 slide)</span>
+      </div>
+
+      <div class="control-group">
+        <span class="badge badge-gold">📍 Sân Nhà Thanh Tú · 07/02/2027</span>
+        <span class="badge badge-blue">⌨️ ← / → chuyển · F toàn màn hình</span>
+      </div>
+    </section>
+
+    <!-- VIEW 1: INTERACTIVE WIREFRAME SLIDE DECK -->
+    <section id="view-deck" class="deck-layout">
+      <!-- Left: 10-Slide Outline -->
+      <aside id="slide-nav" class="slide-nav" aria-label="Danh sách slide MC"></aside>
+
+      <!-- Right: Active Wireframe Slide + Fullscreen & Navigation -->
+      <div id="stage-wrap" class="stage-wrap">
+        <article id="slide-stage" class="slide-frame" aria-live="polite"></article>
+
+        <div class="stage-footer">
+          <div class="control-group">
+            <button id="btn-fullscreen" class="btn" type="button" title="Phóng to toàn màn hình (phím F)">⛶ Phóng to Fullscreen</button>
+          </div>
+
+          <div class="control-group">
+            <button id="btn-prev" class="btn" type="button">← Slide trước</button>
+            <span id="slide-counter" style="font-size: 13px; font-weight: 700; font-family: ui-monospace, SFMono-Regular, Menlo, monospace;">1 / 10</span>
+            <button id="btn-next" class="btn btn-primary" type="button">Slide tiếp →</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- VIEW 2: FULL RUN-OF-SHOW TABLE -->
+    <section id="view-table" class="card hidden" style="overflow-x: auto;">
+      <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 10px; margin-bottom: 14px;">
+        <div>
+          <h2 style="font-size: 17px; font-weight: 800;">📋 Bảng Khung Giờ Tổng Thể (Run-of-Show)</h2>
+          <p style="font-size: 13px; color: var(--muted);">Bấm vào bất kỳ dòng nào để nhảy thẳng vào Slide Wireframe tương ứng.</p>
+        </div>
+        <span id="table-total-badge" class="badge badge-green">Tổng: 150 phút</span>
+      </div>
+      <table class="overview-table">
+        <thead>
+          <tr>
+            <th>Slide</th>
+            <th>Khung giờ</th>
+            <th>Thời lượng</th>
+            <th>Mục chương trình &amp; TV hiển thị</th>
+            <th>Ý chính MC cần dẫn / Chống lố giờ</th>
+          </tr>
+        </thead>
+        <tbody id="overview-tbody"></tbody>
+      </table>
+    </section>
+  </main>
+
+  <script>
+    const slides = [
+      {
+        num: '01',
+        phase: 'Đón khách',
+        duration: 20,
+        emoji: '🧧',
+        title: 'Màn Hình Chờ & Đón Khách Đầu Năm',
+        audTitle: 'CHÚC MỪNG NĂM MỚI — ĐINH MÙI 2027',
+        audSub: 'Chào mừng Đại Gia Đình sum họp Mùng 2 Tết tại Sân Nhà Thanh Tú · 18:00 – 21:00',
+        audImages: ['assets/banner-2027.jpg', 'assets/ideas/poster-nhac-hoi-cho-2027.jpg'],
+        tvBlock: 'Hiển thị Banner Tết Đinh Mùi 2027 + Poster «Nhạc Hội Chợ» (7 anh em) + Nhạc xuân vui nhẹ nhàng.',
+        mcQuote: '“Dạ con chào các cô các bác, anh chị em và các cháu! Hôm nay gia đình mình sum họp Mùng 2 đông đủ tại sân nhà Tú thế này là quý lắm rồi ạ!”',
+        mcCues: [
+          'Mời các cụ ngồi chỗ mát, dễ quan sát màn hình TV.',
+          'Phát bánh kẹo cho trẻ con trước để giữ trật tự.',
+          'Anh em tự rót nước / bia nhẹ (chưa khui ồ ạt).'
+        ],
+        guard: '⚠️ Chốt ổn định chỗ đúng 18:20 — không đợi trễ quá 5 phút để kịp giờ khai mạc.'
+      },
+      {
+        num: '02',
+        phase: 'Khai mạc',
+        duration: 10,
+        emoji: '🎙️',
+        title: 'Khai Mạc & Chúc Tết Đại Diện Gia Đình',
+        audTitle: 'HỌP MẶT ĐẠI GIA ĐÌNH 2027',
+        audSub: 'Chúc Tết Đầu Năm · An Khang Thịnh Vượng · Vạn Sự Như Ý',
+        audImages: ['assets/banner-2027.jpg'],
+        tvBlock: 'Slide tiêu đề «HỌP MẶT ĐẠI GIA ĐÌNH — MÙNG 2 TẾT ĐINH MÙI 2027 · SÂN NHÀ THANH TÚ».',
+        mcQuote: '“Một năm qua ai cũng bận rộn, Tết là dịp gác lại hết để ngồi với nhau cho trọn tình gia đình. Con xin mời bác/cô đại diện gửi đôi lời chúc đầu năm ạ.”',
+        mcCues: [
+          'Mời 1 người lớn đại diện (Ban Cố Vấn) phát biểu ngắn gọn.',
+          'MC chốt ấm áp và nâng nhịp chuyển thẳng sang phần Hội.'
+        ],
+        guard: '⚠️ Bài phát biểu tối đa 3–5 phút. MC giữ mic gần để chuyển nhịp gọn sau khi vỗ tay.'
+      },
+      {
+        num: '03',
+        phase: 'Mở màn Hội',
+        duration: 20,
+        emoji: '🎪',
+        title: 'Khuấy Động «Nhạc Hội Chợ» & Văn Nghệ Mở Màn',
+        audTitle: 'NHẠC HỘI CHỢ MÙNG 2 TẾT 2027',
+        audSub: 'Sân Khấu Bùng Nổ · Xiếc Hài «Sa Cơ – Thất Nghiệp» & Ca Sĩ «Anh 3 Ngọc Kê»',
+        audImages: ['assets/ideas/poster-nhac-hoi-cho-2027.jpg'],
+        tvBlock: 'Phông nền Nhạc Hội Chợ + Bật đèn pha sân khấu (nhà Chú 10), tắt bớt đèn xung quanh.',
+        mcQuote: '“Nhạc Hội Chợ Mùng 2 chính thức sáng đèn! Xin một tràng pháo tay thật lớn cho màn mở màn bùng nổ của các ca sĩ cây nhà lá vườn!”',
+        mcCues: [
+          'MC cosplay bựa dẫn nhập khuấy động đầu show.',
+          'Tiết mục 1: Xiếc hài «Sa Cơ – Thất Nghiệp» (Long).',
+          'Tiết mục 2: «Anh 3 Ngọc Kê» (Long — vest lấp lánh + tóc giả Cô 10).'
+        ],
+        guard: '⚠️ Tối đa 2 tiết mục mở màn (~8–10p/tiết mục) để giữ nhiệt cao, tránh kéo dài.'
+      },
+      {
+        num: '04',
+        phase: 'Các em nhỏ',
+        duration: 15,
+        emoji: '🏅',
+        title: 'Tiết Mục Nhí & Trao Bằng Khen Các Em Nhỏ',
+        audTitle: 'VINH DANH CÁC EM NHỎ 2027',
+        audSub: 'Tiết Mục Múa Đầu Xuân · Trao Bằng Khen Chăm Ngoan – Học Giỏi & Lì Xì May Mắn',
+        audImages: [],
+        tvBlock: 'Slide «VINH DANH CÁC EM NHỎ CHĂM NGOAN — HỌC GIỎI 2027» + Nhạc vui nhộn.',
+        mcQuote: '“Giờ là sân khấu của thế hệ tương lai đại gia đình! Mời các cháu lên biểu diễn và nhận bằng khen cùng lì xì lấy hên đầu năm nha!”',
+        mcCues: [
+          'Mời nhóm các cháu lên diễn tiết mục múa đã tập trước Tết.',
+          'Mời đại diện cô/bác lên trao Bằng khen & lì xì từng cháu.',
+          'Chụp nhanh 1 tấm hình các cháu cầm bằng khen.'
+        ],
+        guard: '⚠️ Gọi tên theo nhóm/lượt liên tục, chuẩn bị sẵn bằng khen & bao lì xì trên khay trước 5 phút.'
+      },
+      {
+        num: '05',
+        phase: 'Vinh danh',
+        duration: 10,
+        emoji: '🏆',
+        title: 'Trao Quà Linh Vật Đinh Mùi & Chụp Ảnh Đại Gia Đình',
+        audTitle: 'TRI ÂN & VINH DANH ĐẠI GIA ĐÌNH',
+        audSub: 'Trao Quà Linh Vật Đinh Mùi 2027 · Chụp Ảnh Kỷ Niệm Sum Họp',
+        audImages: [],
+        tvBlock: 'Slide «TRI ÂN & VINH DANH ĐẠI GIA ĐÌNH 2027» (12 linh vật Dê Đinh Mùi).',
+        mcQuote: '“Con xin trân trọng mời đại diện các hộ lên nhận quà linh vật Đinh Mùi làm kỷ niệm và cả nhà mình cùng chụp một tấm ảnh đông đủ nhất ạ!”',
+        mcCues: [
+          'Trao quà linh vật vinh danh (kế thừa 12 linh vật từ 2026).',
+          'Tập hợp toàn bộ cô bác, anh chị em, các cháu chụp ảnh tập thể lúc còn gọn gàng & tươi tỉnh.'
+        ],
+        guard: '⚠️ Chụp xong ảnh tập thể trong vòng 5 phút, nhờ 1 người bấm máy cố định để không bị rối.'
+      },
+      {
+        num: '06',
+        phase: 'Điểm nhấn',
+        duration: 15,
+        emoji: '🎬',
+        title: 'Chiếu Video Kịch Ngắn «VỀ NHÀ» (~12 phút)',
+        audTitle: 'PHIM NGẮN MÙNG 2 TẾT: «VỀ NHÀ»',
+        audSub: '“Mùng 2 Tết, hãy về nhà, ngồi xuống bên ba mẹ, nói một lời yêu thương.”',
+        audImages: ['assets/ideas/storyboard-ve-nha.png'],
+        tvBlock: 'Full màn hình TV nhà Tú: Phát video kịch «VỀ NHÀ» (6 cảnh — Minh: Toản, Người dẫn: Kiệt, Khoaitay Galaxy).',
+        mcQuote: '“Tiếp theo là món quà đặc biệt anh em tự quay tặng cả nhà: vở kịch ngắn «VỀ NHÀ». Mời cả nhà tạm gác ly một chút để cùng xem nha!”',
+        mcCues: [
+          'Kiểm tra sẵn âm lượng TV & tắt bớt đèn sân cho dễ xem.',
+          'Giữ yên lặng xuyên suốt 12 phút chiếu (đặc biệt cảnh 4–6).',
+          'Sau khi hết phim, MC chốt 1 câu lắng đọng rồi vỗ tay cảm ơn ê-kíp.'
+        ],
+        guard: '⚠️ Test sẵn file video trên TV nhà Tú từ chiều để không mất thời gian loay hoay cáp/USB.'
+      },
+      {
+        num: '07',
+        phase: 'Trò chơi',
+        duration: 30,
+        emoji: '🎱',
+        title: 'Minigame, Hô Lô Tô & Trao Giải Cosplay Vui',
+        audTitle: 'MINIGAME · HÔ LÔ TÔ · GIẢI COSPLAY',
+        audSub: 'Đố Vui Ngày Tết · Bốc Thăm Quà Cho Bé · Hô Lô Tô Lấy Hên Đầu Năm',
+        audImages: [],
+        tvBlock: 'Bảng dò số Lô Tô / Slide câu hỏi Đố Vui Tết + Danh sách giải thưởng lấy hên.',
+        mcQuote: '“Giờ mình lên lại không khí tưng bừng nha cả nhà! Có đố vui, bốc thăm quà cho bé, Hô Lô Tô đầu năm và công bố giải Cosplay lấy hên!”',
+        mcCues: [
+          '10p: Đố vui ngày Tết + bốc thăm quà cho trẻ con.',
+          '15p: 1–2 ván Hô Lô Tô vui nhộn (đúng chất Nhạc Hội Chợ).',
+          '5p: Công bố & trao giải Cosplay nhanh gọn (chỉ nói «quà lấy hên»).'
+        ],
+        guard: '⚠️ Chốt tối đa 2 ván Lô Tô. Không kéo dài phần trao giải — gọi tên, trao quà, vỗ tay là xong.'
+      },
+      {
+        num: '08',
+        phase: 'Tự do',
+        duration: 45,
+        emoji: '🍻',
+        title: 'Khai Tiệc «Chill» & Văn Nghệ Karaoke Tự Do',
+        audTitle: 'CHÚC SỨC KHỎE & KARAOKE TỰ DO',
+        audSub: 'Nâng Ly Đầu Xuân · Giao Lưu Văn Nghệ Cùng Đại Gia Đình',
+        audImages: [],
+        tvBlock: 'Chuyển TV sang Karaoke / Slideshow ảnh gia đình chạy nền.',
+        mcQuote: '“Giờ chương trình xin phép… giải tán có kiểm soát 😄 Cô bác, anh chị em ăn uống tự nhiên, ai muốn hát cứ cầm mic không cần đăng ký ạ!”',
+        mcCues: [
+          'MC buông mic mềm, chỉ hỗ trợ chọn bài & gọi người hát.',
+          'Hậu cần lên mồi tăng sau, bổ sung bia đá & nước ngọt.'
+        ],
+        guard: '⚠️ Canh đúng 20:45 gọi cả nhà tập trung ra sân xem pháo hoa.'
+      },
+      {
+        num: '09',
+        phase: 'Pháo hoa',
+        duration: 10,
+        emoji: '🎆',
+        title: 'Pháo Hoa Đón Xuân Buổi Tối',
+        audTitle: 'PHÁO HOA ĐÓN XUÂN ĐINH MÙI 2027',
+        audSub: 'Rực Rỡ Đầu Năm · Bình An & Hạnh Phúc Trọn Vẹn',
+        audImages: [],
+        tvBlock: 'Slide đếm ngược 5–4–3–2–1 & hiệu ứng pháo hoa.',
+        mcQuote: '“Mời cả nhà cùng ra khoảng sân thoáng xem màn pháo hoa chúc mừng năm mới Đinh Mùi 2027 — các bé đứng cùng ba mẹ cho an toàn nha!”',
+        mcCues: [
+          'Kiểm tra khoảng trống an toàn trên sân nhà Tú.',
+          'Nhắc trẻ con giữ khoảng cách trước khi châm pháo.'
+        ],
+        guard: '⚠️ Hoàn tất pháo hoa lúc 20:55 để vào phần chúc kết & After-Credit đúng 21:00.'
+      },
+      {
+        num: '10',
+        phase: 'Kết tiệc',
+        duration: 5,
+        emoji: '❤️',
+        title: 'Lời Chúc Cuối & Chiếu Video After-Credit (0:42)',
+        audTitle: 'CẢM ƠN ĐẠI GIA ĐÌNH — HẸN MÙNG 2 NĂM SAU!',
+        audSub: 'Chúc Cô Bác Mạnh Khỏe · Anh Chị Em Bình An · Các Cháu Hay Ăn Chóng Lớn',
+        audImages: ['assets/banner-2027.jpg'],
+        tvBlock: 'Phát video After-Credit 0:42 («ĐẠI GIA ĐÌNH NHỎ · Cảm ơn cả nhà · Mùng 2 Tết Đinh Mùi 2027»).',
+        mcQuote: '“Trước khi tan tiệc, con xin chúc các cô bác mạnh khỏe, anh chị em bình an thuận lợi, các cháu ngoan ngoãn học giỏi. Cảm ơn cả nhà đã sum họp đông đủ!”',
+        mcCues: [
+          'Phát video After-Credit trên TV làm điểm kết đẹp lúc 21:00.',
+          'Hẹn gặp lại Mùng 2 năm sau & dọn dẹp gọn gàng cùng chủ nhà.'
+        ],
+        guard: '⚠️ Giữ đúng 5 phút kết đẹp, gọn gàng và ấm áp.'
+      }
+    ];
+
+    let activeIdx = 0;
+
+    function parseTimeToMins(hhmm) {
+      const [h, m] = hhmm.split(':').map(Number);
+      return h * 60 + m;
+    }
+
+    function formatMins(totalMins) {
+      const wrapped = ((totalMins % 1440) + 1440) % 1440;
+      const h = Math.floor(wrapped / 60);
+      const m = wrapped % 60;
+      return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}`;
+    }
+
+    function computeSchedule() {
+      const startMins = parseTimeToMins(document.getElementById('start-time').value);
+      let cursor = startMins;
+      return slides.map((s) => {
+        const start = formatMins(cursor);
+        cursor += s.duration;
+        const end = formatMins(cursor);
+        return { ...s, start, end };
+      });
+    }
+
+    function renderAll() {
+      const scheduled = computeSchedule();
+      const totalDur = slides.reduce((a, b) => a + b.duration, 0);
+      const first = scheduled[0];
+      const last = scheduled[scheduled.length - 1];
+
+      document.getElementById('total-span').textContent = `${first.start} → ${last.end} (${totalDur} phút · ${slides.length} slide)`;
+      document.getElementById('table-total-badge').textContent = `Tổng: ${totalDur} phút (${first.start} – ${last.end})`;
+
+      // Sidebar
+      const nav = document.getElementById('slide-nav');
+      nav.innerHTML = scheduled.map((s, idx) => `
+        <button class="nav-item${idx === activeIdx ? ' active' : ''}" data-idx="${idx}" type="button">
+          <span class="nav-num">${s.num}</span>
+          <div style="min-width: 0;">
+            <div class="nav-title">${s.emoji} ${s.title}</div>
+            <div class="nav-time">${s.start} – ${s.end} · ${s.duration}p</div>
+          </div>
+        </button>
+      `).join('');
+
+      nav.querySelectorAll('.nav-item').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          activeIdx = Number(btn.dataset.idx);
+          renderAll();
+        });
+      });
+
+      // Active Wireframe Stage (MC view in normal mode + clean Audience TV view in Fullscreen mode)
+      const cur = scheduled[activeIdx];
+      const audMediaHtml = cur.audImages && cur.audImages.length
+        ? `<div class="aud-media${cur.audImages.length === 1 ? ' single' : ''}">${cur.audImages.map((src) => `<img src="${src}" alt="${cur.audTitle}" />`).join('')}</div>`
+        : '';
+
+      document.getElementById('slide-counter').textContent = `${activeIdx + 1} / ${slides.length}`;
+      document.getElementById('slide-stage').innerHTML = `
+        <div class="slide-top mc-only">
+          <div style="display: flex; align-items: center; gap: 8px; flex-wrap: wrap;">
+            <span class="wf-tag">WIREFRAME SLIDE ${cur.num}</span>
+            <span class="badge badge-purple">${cur.phase}</span>
+          </div>
+          <span class="slide-clock">⏰ ${cur.start} – ${cur.end} (${cur.duration} phút)</span>
+        </div>
+
+        <div class="slide-body mc-only">
+          <div class="wf-box">
+            <div class="wf-box-label">📺 Khung hiển thị trên màn hình TV</div>
+            <h1 class="slide-title">${cur.emoji} ${cur.title}</h1>
+            <div class="wf-visual-placeholder">
+              <span class="big-emoji">${cur.emoji}</span>
+              <strong>[ Khung nội dung trình chiếu ]</strong>
+              <span>${cur.tvBlock}</span>
+            </div>
+          </div>
+
+          <div class="mc-cue">
+            <div class="wf-box-label" style="color: var(--gold);">🎤 Gợi ý MC dẫn dắt (Lean-in)</div>
+            <div class="mc-quote">${cur.mcQuote}</div>
+            <ul class="mc-bullets">
+              ${cur.mcCues.map((c) => `<li>${c}</li>`).join('')}
+            </ul>
+            <div class="mc-warn">${cur.guard}</div>
+          </div>
+        </div>
+
+        <!-- Clean Audience-Only TV Slide (shown exclusively in Fullscreen mode) -->
+        <div class="audience-view">
+          <span class="aud-kicker">🧧 Mùng 2 Tết Đinh Mùi 2027 · Sân Nhà Thanh Tú</span>
+          ${cur.audImages && cur.audImages.length ? '' : `<div class="aud-emoji">${cur.emoji}</div>`}
+          <h1 class="aud-title">${cur.audTitle}</h1>
+          <p class="aud-sub">${cur.audSub}</p>
+          ${audMediaHtml}
+        </div>
+      `;
+
+      // Overview Table
+      const tbody = document.getElementById('overview-tbody');
+      tbody.innerHTML = scheduled.map((s, idx) => `
+        <tr data-idx="${idx}">
+          <td class="mono">#${s.num}</td>
+          <td class="mono" style="color: var(--accent);">${s.start} – ${s.end}</td>
+          <td class="mono">${s.duration} phút</td>
+          <td>
+            <strong>${s.emoji} ${s.title}</strong>
+            <div style="font-size: 12px; color: var(--muted); margin-top: 2px;">${s.tvBlock}</div>
+          </td>
+          <td>
+            <div style="font-size: 12.5px; color: var(--text);">${s.mcCues[0]}</div>
+            <div style="font-size: 12px; color: var(--accent); margin-top: 3px;">${s.guard}</div>
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('tr').forEach((tr) => {
+        tr.addEventListener('click', () => {
+          activeIdx = Number(tr.dataset.idx);
+          setViewMode('deck');
+          renderAll();
+        });
+      });
+    }
+
+    function setViewMode(mode) {
+      const isDeck = mode === 'deck';
+      document.getElementById('view-deck').classList.toggle('hidden', !isDeck);
+      document.getElementById('view-table').classList.toggle('hidden', isDeck);
+      document.getElementById('btn-mode-deck').classList.toggle('active', isDeck);
+      document.getElementById('btn-mode-table').classList.toggle('active', !isDeck);
+    }
+
+    document.getElementById('btn-mode-deck').addEventListener('click', () => setViewMode('deck'));
+    document.getElementById('btn-mode-table').addEventListener('click', () => setViewMode('table'));
+    document.getElementById('start-time').addEventListener('change', renderAll);
+
+    document.getElementById('btn-prev').addEventListener('click', () => {
+      activeIdx = (activeIdx - 1 + slides.length) % slides.length;
+      renderAll();
+    });
+    document.getElementById('btn-next').addEventListener('click', () => {
+      activeIdx = (activeIdx + 1) % slides.length;
+      renderAll();
+    });
+
+    // Fullscreen toggle
+    const stageWrap = document.getElementById('stage-wrap');
+    const fsBtn = document.getElementById('btn-fullscreen');
+    async function toggleFullscreen() {
+      try {
+        if (!document.fullscreenElement) {
+          await stageWrap.requestFullscreen();
+        } else {
+          await document.exitFullscreen();
+        }
+      } catch (err) {
+        console.error('Fullscreen error:', err);
+      }
+    }
+    fsBtn.addEventListener('click', toggleFullscreen);
+    document.addEventListener('fullscreenchange', () => {
+      fsBtn.textContent = document.fullscreenElement ? '✕ Thoát Fullscreen' : '⛶ Phóng to Fullscreen';
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.target.tagName === 'SELECT' || e.target.tagName === 'INPUT') return;
+      if (e.key === 'ArrowRight') {
+        activeIdx = (activeIdx + 1) % slides.length;
+        renderAll();
+      } else if (e.key === 'ArrowLeft') {
+        activeIdx = (activeIdx - 1 + slides.length) % slides.length;
+        renderAll();
+      } else if (e.key === 'f' || e.key === 'F') {
+        toggleFullscreen();
+      }
+    });
+
+    renderAll();
+  </script>
+</body>
+</html>
