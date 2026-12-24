@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ý Tưởng &amp; Tài Liệu Đề Xuất — Mùng 2 Tết 2027</title>
+  <script src="https://cdn.jsdelivr.net/npm/html-to-image@1.11.11/dist/html-to-image.js" defer></script>
+  <style>
+    :root {
+      color-scheme: light;
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-alt: #f1f5f9;
+      --border: rgba(15, 23, 42, 0.1);
+      --text: #0f172a;
+      --muted: #475569;
+      --accent: #dc2626;
+      --accent-soft: rgba(220, 38, 38, 0.08);
+      --accent-text: #ffffff;
+      --gold: #d97706;
+      --gold-soft: rgba(217, 119, 6, 0.1);
+      --green: #059669;
+      --green-soft: rgba(5, 150, 105, 0.1);
+      --blue: #0284c7;
+      --blue-soft: rgba(2, 132, 199, 0.1);
+      --purple: #7c3aed;
+      --purple-soft: rgba(124, 58, 237, 0.1);
+      --shadow: 0 1px 3px rgba(15, 23, 42, 0.06), 0 8px 24px rgba(15, 23, 42, 0.04);
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      font-size: 15px;
+      padding-bottom: 64px;
+    }
+
+    /* Sticky Topbar */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(12px);
+      background: color-mix(in srgb, var(--surface) 88%, transparent);
+      border-bottom: 1px solid var(--border);
+    }
+    body.is-exporting .topbar {
+      position: static;
+      backdrop-filter: none;
+      background: var(--surface);
+    }
+    .topbar-inner {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 700;
+      font-size: 16px;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .brand-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      background: var(--gold-soft);
+      font-size: 18px;
+    }
+    .brand-sub {
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--muted);
+      display: block;
+      line-height: 1.2;
+    }
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 7px 14px;
+      border-radius: 10px;
+      cursor: pointer;
+      text-decoration: none;
+      transition: all 0.15s ease;
+      white-space: nowrap;
+    }
+    .btn:hover:not(:disabled) {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .btn-primary {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+    .btn-primary:hover {
+      opacity: 0.92;
+      color: #ffffff;
+    }
+    .btn:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    /* Container & Layout */
+    .container {
+      max-width: 1020px;
+      margin: 0 auto;
+      padding: 24px 20px 0;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .hidden { display: none !important; }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-red { background: var(--accent-soft); color: var(--accent); }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); }
+    .badge-green { background: var(--green-soft); color: var(--green); }
+    .badge-blue { background: var(--blue-soft); color: var(--blue); }
+    .badge-purple { background: var(--purple-soft); color: var(--purple); }
+
+    /* Hero & Filters */
+    .hero-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+    .hero-head h1 {
+      font-size: clamp(20px, 3vw, 26px);
+      line-height: 1.25;
+      letter-spacing: -0.02em;
+    }
+    .hero-head p {
+      font-size: 14px;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 16px;
+      padding-top: 14px;
+      border-top: 1px dashed var(--border);
+    }
+    .filter-btn {
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .filter-btn:hover { color: var(--text); border-color: var(--accent); }
+    .filter-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+      border-color: transparent;
+    }
+
+    /* Proposal Card */
+    .proposal-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid var(--border);
+    }
+    .author {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .avatar {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 2px solid var(--surface);
+      box-shadow: 0 1px 3px rgba(15, 23, 42, 0.14), 0 0 0 1px var(--border);
+      flex-shrink: 0;
+    }
+    .author-name {
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--text);
+    }
+    .author-meta {
+      font-size: 12px;
+      color: var(--muted);
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    }
+    .proposal-title {
+      font-size: 18px;
+      font-weight: 800;
+      letter-spacing: -0.01em;
+      color: var(--text);
+    }
+    .proposal-desc {
+      font-size: 14px;
+      color: var(--muted);
+    }
+    .proposal-desc strong { color: var(--text); }
+
+    blockquote.quote {
+      border-left: 4px solid var(--accent);
+      background: var(--surface-alt);
+      padding: 12px 16px;
+      border-radius: 0 12px 12px 0;
+      font-style: italic;
+      font-size: 14px;
+      color: var(--text);
+    }
+
+    /* Role Chips */
+    .role-grid {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .role-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 10px;
+      font-size: 12.5px;
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .role-chip.assigned {
+      background: var(--green-soft);
+      border-color: rgba(5, 150, 105, 0.25);
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    /* Media Gallery */
+    .media-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 14px;
+    }
+    .media-item {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      cursor: zoom-in;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .media-item:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(15, 23, 42, 0.1);
+    }
+    .media-item img {
+      width: 100%;
+      height: 320px;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+      background: #0f172a;
+    }
+    .media-cap {
+      padding: 10px 12px;
+      font-size: 12.5px;
+      color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+    }
+    .media-cap strong {
+      display: block;
+      color: var(--text);
+      font-size: 13px;
+      margin-bottom: 2px;
+    }
+
+    /* File Attachment Box */
+    .file-box {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 14px 16px;
+      border-radius: 12px;
+      background: var(--blue-soft);
+      border: 1px solid rgba(2, 132, 199, 0.22);
+    }
+    .file-info {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+    .file-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      background: var(--surface);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .file-name {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text);
+      word-break: break-word;
+    }
+    .file-meta {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    /* Inline Script Reader */
+    details.script-reader {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      background: var(--surface-alt);
+      overflow: hidden;
+    }
+    details.script-reader summary {
+      padding: 12px 16px;
+      font-size: 13.5px;
+      font-weight: 700;
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      color: var(--text);
+    }
+    details.script-reader summary::-webkit-details-marker { display: none; }
+    .script-body {
+      padding: 16px 20px 20px;
+      border-top: 1px solid var(--border);
+      background: var(--surface);
+      font-size: 13.5px;
+      line-height: 1.65;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .script-body h4 {
+      font-size: 14.5px;
+      font-weight: 800;
+      color: var(--accent);
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px dashed var(--border);
+    }
+    .script-body h4:first-child { margin-top: 0; padding-top: 0; border-top: none; }
+    .stage-dir {
+      font-style: italic;
+      color: var(--muted);
+    }
+
+    /* 2026 Carried-over Ideas List */
+    .idea-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .idea-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: color-mix(in srgb, var(--gold-soft) 35%, var(--surface-alt));
+      border: 1px solid var(--border);
+    }
+    .idea-avatar-badge {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+      font-weight: 800;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      background: var(--gold-soft);
+      color: var(--gold);
+      border: 2px solid var(--surface);
+      box-shadow: 0 0 0 1px rgba(217, 119, 6, 0.32);
+      flex-shrink: 0;
+    }
+    .idea-main {
+      flex: 1;
+      min-width: 0;
+      font-size: 14px;
+      line-height: 1.4;
+    }
+    .idea-nick { font-weight: 700; color: var(--text); }
+    .idea-date {
+      font-size: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 3px 9px;
+      border-radius: 999px;
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    /* Lightbox Modal */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 100;
+      background: rgba(15, 23, 42, 0.85);
+      backdrop-filter: blur(4px);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      gap: 12px;
+    }
+    .lightbox img {
+      max-width: min(92vw, 720px);
+      max-height: 80vh;
+      border-radius: 14px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+    .lightbox-cap {
+      color: #f8fafc;
+      font-size: 14px;
+      font-weight: 600;
+      text-align: center;
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 18px;
+      right: 22px;
+      background: rgba(255, 255, 255, 0.16);
+      color: #ffffff;
+      border: 1px solid rgba(255, 255, 255, 0.25);
+      border-radius: 999px;
+      width: 40px;
+      height: 40px;
+      font-size: 20px;
+      cursor: pointer;
+    }
+
+    @media (max-width: 640px) {
+      .card { padding: 18px; }
+      .idea-row { flex-wrap: wrap; }
+      .idea-date { margin-left: 48px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="index.html#2027">
+        <span class="brand-icon">💡</span>
+        <div>
+          Kho Ý Tưởng Mùng 2 – 2027
+          <span class="brand-sub">Ảnh mẫu, file kịch bản &amp; đề xuất từ nhóm ĐẠI GIA ĐÌNH NHỎ</span>
+        </div>
+      </a>
+
+      <div class="topbar-actions">
+        <a class="btn" href="index.html#2027">← Trang chính</a>
+        <button id="btn-export-img" class="btn" type="button" title="Xuất ảnh full trang ý tưởng">📸 Xuất ảnh</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Hero & Filter -->
+    <section class="card">
+      <div class="hero-head">
+        <div>
+          <h1>💡 Tổng hợp Ý Tưởng, Ảnh Mẫu &amp; File Đề Xuất (2027)</h1>
+          <p>Cập nhật từ nhóm Messenger <strong>ĐẠI GIA ĐÌNH NHỎ</strong> đến <strong>24/12/2026</strong> · Bấm vào ảnh để phóng to hoặc tải/đọc trực tiếp file kịch bản.</p>
+        </div>
+        <span class="badge badge-gold">3 cụm đề xuất · 3 ảnh mẫu · 1 file .docx</span>
+      </div>
+
+      <div class="filter-bar" role="group" aria-label="Lọc theo thành viên">
+        <button class="filter-btn active" data-filter="all" type="button">Tất cả</button>
+        <button class="filter-btn" data-filter="long" type="button">🎤 Long (Dương Hoàng Long)</button>
+        <button class="filter-btn" data-filter="nam" type="button">🎭 Nam (Nam Dương)</button>
+        <button class="filter-btn" data-filter="2026" type="button">🏮 Kế thừa từ 2026</button>
+      </div>
+    </section>
+
+    <!-- PROPOSAL 1: LONG - CONCERT & RETRO FAIR POSTER (DEC 24) -->
+    <article class="card stack proposal-card" data-category="long">
+      <div class="proposal-head">
+        <div class="author">
+          <img class="avatar" src="assets/members/05-duong-hoang-long.png" alt="Avatar Long" />
+          <div>
+            <div class="author-name">Long <span style="font-weight: 500; color: var(--muted);">(Dương Hoàng Long)</span></div>
+            <div class="author-meta">Thứ Năm, 24/12/2026 · 11:30 – 11:46 AM</div>
+          </div>
+        </div>
+        <span class="badge badge-red">🔥 Mới nhất · 24/12</span>
+      </div>
+
+      <h2 class="proposal-title">🎤 Concept «Concert Anh Trai Say Hi» &amp; Poster Hội Chợ Ca Sĩ</h2>
+      <p class="proposal-desc">
+        Năm nay chuyển hướng làm <strong>Concert kiểu «Anh Trai Say Hi»</strong> (không làm xấu giả gái nữa). Thiết kế <strong>poster phong cách hội chợ ca sĩ</strong>, tự ghép mặt anh em trong nhà lên (troll ghép thêm Sơn Tùng &amp; J97 cho vui — Nam góp ý <em>tự ghép sẽ vui hơn dùng AI</em>, Kiệt đã phản hồi <em>«Ok đc»</em>).
+      </p>
+
+      <div class="media-grid">
+        <figure class="media-item" data-lightbox="assets/ideas/long-poster-hoi-cho.png" data-caption="Ảnh mẫu Poster Hội Chợ Thương Mại Ca Sĩ — Long đề xuất (24/12/2026)">
+          <img src="assets/ideas/long-poster-hoi-cho.png" alt="Poster hội chợ mẫu do Long đề xuất" />
+          <figcaption class="media-cap">
+            <strong>🖼️ Poster hội chợ mẫu</strong>
+            Long gửi 24/12 · «Làm poster dị nè, gắn hình anh em mình lên»
+          </figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- PROPOSAL 2: NAM - PLAY SCRIPT "VỀ NHÀ" + DOCX FILE (DEC 21 & 24) -->
+    <article class="card stack proposal-card" data-category="nam">
+      <div class="proposal-head">
+        <div class="author">
+          <img class="avatar" src="assets/members/16-nam-duong.png" alt="Avatar Nam" />
+          <div>
+            <div class="author-name">Nam <span style="font-weight: 500; color: var(--muted);">(Nam Dương)</span></div>
+            <div class="author-meta">21/12 &amp; 24/12/2026 · 11:54 – 11:56 AM</div>
+          </div>
+        </div>
+        <span class="badge badge-blue">📄 Có file kịch bản (.docx)</span>
+      </div>
+
+      <h2 class="proposal-title">🎭 Kịch ngắn Mùng 2 Tết: «VỀ NHÀ» (~12 phút · 6 cảnh)</h2>
+      <p class="proposal-desc">
+        Vở kịch ngắn chủ đề gia đình — <strong>mở đầu bằng tiếng cười, kết bằng nước mắt</strong>. Nam đã gửi bản thảo hoàn chỉnh kèm ghi chú đạo cụ, ánh sáng, nhạc nền (<em>«Ba kể con nghe»</em> &amp; <em>«Trễ giờ cơm»</em>). Thanh Toản thả tim &amp; ủng hộ nhiệt tình.
+      </p>
+
+      <blockquote class="quote">
+        “Lúc nhỏ thì sợ ba mẹ đánh, lớn lên 1 tí thì sợ ba mẹ chửi, tới những tuổi này thì sợ ba mẹ mất.”
+      </blockquote>
+
+      <div>
+        <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 8px;">Phân vai dự kiến trong kịch bản</div>
+        <div class="role-grid">
+          <span class="role-chip assigned">✅ MINH (17t): <strong>Toản</strong></span>
+          <span class="role-chip assigned">✅ NGƯỜI DẪN: <strong>Kiệt</strong></span>
+          <span class="role-chip">⏳ BA (chưa phân)</span>
+          <span class="role-chip">⏳ MẸ (chưa phân)</span>
+          <span class="role-chip">⏳ BÁC TƯ ~65t (chưa phân)</span>
+          <span class="role-chip">⏳ TÍ &amp; BÉO (chưa phân)</span>
+          <span class="role-chip">🎙️ MẸ TÍ (giọng điện thoại)</span>
+        </div>
+      </div>
+
+      <!-- Downloadable File Box -->
+      <div class="file-box">
+        <div class="file-info">
+          <div class="file-icon">📄</div>
+          <div>
+            <div class="file-name">Kịch bản mùng 2 Tết Về nhà.docx</div>
+            <div class="file-meta">Microsoft Word (.docx) · 10.6 KB · Gửi bởi Nam Dương (24/12/2026)</div>
+          </div>
+        </div>
+        <a class="btn btn-primary" href="assets/ideas/kich-ban-mung-2-tet-ve-nha.docx" download="Kich-ban-mung-2-Tet-Ve-nha.docx">⬇️ Tải file .docx</a>
+      </div>
+
+      <!-- Built-in Script Reader -->
+      <details class="script-reader">
+        <summary>
+          <span>📖 Đọc nhanh toàn bộ kịch bản «VỀ NHÀ» ngay tại đây (6 cảnh + ghi chú dàn dựng)</span>
+          <span class="badge badge-blue">Mở / Đóng</span>
+        </summary>
+        <div class="script-body">
+          <h4>Tóm tắt &amp; Bối cảnh</h4>
+          <p><strong>VỀ NHÀ</strong> — Kịch ngắn mùng 2 Tết, chủ đề gia đình (~12 phút). Sân khấu chia hai: bên trái là căn nhà (mâm cúng, hoa mai, bàn ăn, đèn vàng ấm); bên phải là công viên (ghế đá, đèn xanh lạnh).</p>
+
+          <h4>Cảnh 1: Sáng mùng 2</h4>
+          <p class="stage-dir">(Nhạc Tết vui, nhịp nhanh. BA đọc báo cầm ngược, MẸ cầm chổi lông gà. MINH đội mũ trùm đầu, ôm trái bóng rón rén lẻn ra cửa.)</p>
+          <p><strong>NGƯỜI DẪN:</strong> Xin giới thiệu Minh, 17 tuổi, đặc sản của xóm. Chiến tích gồm: đá bóng bể kính nhà hàng xóm, bắt chước chữ ký ba trong sổ liên lạc, và ngủ nướng đến trưa mùng 2.</p>
+          <p><strong>MẸ:</strong> Đứng lại! Nay Tết mà mặc áo thun, mang giày thể thao, đi đâu đó? — <strong>MINH:</strong> Dạ... con đi chúc Tết hàng xóm. Trái bóng này cũng cần được chúc Tết ạ.</p>
+          <p><strong>MẸ:</strong> Lì xì năm nay con được bao nhiêu? Đưa mẹ giữ. <em>(rút xấp phong bì đỏ từ túi áo Minh)</em> — <strong>MINH:</strong> Ủa... chắc nó tự chui vô.</p>
+          <p><strong>BA:</strong> <em>(tỉnh bơ)</em> Ông bà bảo cho con ăn giò rồi đó. Ăn xong, tí ba cho ăn thêm roi. Hôm qua ba hứa mùng 1 không đánh. Hôm nay mùng 2 rồi con.</p>
+          <p><strong>NGƯỜI DẪN:</strong> <em>(giọng chậm lại)</em> Vui vậy đó. Cả nhà tưởng ngày nào cũng sẽ như thế. Nhưng muốn hiểu vì sao có một ngày chiếc ghế trong nhà trống đi, ta phải quay ngược về một chút.</p>
+
+          <h4>Cảnh 2: Ký ức tuổi thơ</h4>
+          <p class="stage-dir">(Đèn vàng ấm. MINH lúc nhỏ nghịch vỡ bình hoa mai. BA cầm cây roi mây bước ra. Đèn tắt đột ngột, chỉ còn tiếng roi và tiếng khóc.)</p>
+          <p><strong>NGƯỜI DẪN:</strong> Hồi đó, điều cậu sợ nhất là cây roi của ba.</p>
+
+          <h4>Cảnh 3: Cánh cửa đóng sầm</h4>
+          <p class="stage-dir">(Góc hẻm: MINH, TÍ, BÉO ngồi đánh bài quanh thùng giấy. BA và MẸ xuất hiện phía sau — TÍ và BÉO viện cớ «quên tắt bếp» chạy biến. Chuyển về nhà, ánh sáng trắng lạnh.)</p>
+          <p><strong>BA:</strong> Mùng 2 Tết, ba mẹ đi chúc Tết về, thấy con ngồi đánh bài ngoài hẻm! Con có biết nhục không?</p>
+          <p><strong>MẸ:</strong> <em>(mở sổ liên lạc)</em> Toán 3 điểm, Văn 4 điểm, Anh văn 2 điểm! <em>(Mẹ Tí gọi điện mắng vốn vì Minh rủ Tí đánh bài thua sạch lì xì. Mẹ cúi đầu xin lỗi, tay run run cúp máy.)</em></p>
+          <p><strong>MINH:</strong> <em>(bật lại, gắt)</em> Lúc nào cũng vậy! Ba mẹ chỉ biết chửi con! Đánh đi ba! Đánh như hồi nhỏ đi! Ba mẹ cứ thích thì chửi con đi! Con đi khỏi nhà cho ba mẹ vừa lòng!</p>
+          <p class="stage-dir">(Minh vớ balo, đóng sầm cửa. MẸ chạy theo gọi trong nước mắt. BA quay mặt đi, giọng run: «Để nó bình tĩnh... rồi nó tự về.» Im lặng 3 giây, chỉ còn tiếng đồng hồ tích tắc.)</p>
+
+          <h4>Cảnh 4: Chiếc ghế đá</h4>
+          <p class="stage-dir">(Công viên, ánh sáng lạnh. MINH ngồi một mình với hàng chục cuộc gọi nhỡ. BÁC TƯ cầm bó nhang và gói bánh tét ngồi cạnh.)</p>
+          <p><strong>BÁC TƯ:</strong> Hồi trẻ bác cũng bỏ nhà đi hai năm. Sau đó có về, nhưng về trễ... Hôm nay bác ra thắp nhang cho ba mẹ bác. Cả hai đều mất rồi. Giờ bác muốn nghe ba mẹ chửi một câu cũng không được.</p>
+          <p><strong>BÁC TƯ:</strong> <em>«Lúc nhỏ thì sợ ba mẹ đánh. Lớn một tí thì sợ ba mẹ chửi. Tới cái tuổi này thì sợ ba mẹ mất.»</em> Ba mẹ còn đó mà còn la được, còn chửi được, là còn phước lắm con à. Về đi con. Trời lạnh rồi.</p>
+          <p class="stage-dir">(Nhạc «Ba kể con nghe» vang lên. Minh mở điện thoại thấy hàng chục cuộc gọi nhỡ «Mẹ», «Ba», nghẹn ngào: «Con xin lỗi... ba mẹ.»)</p>
+
+          <h4>Cảnh 5: Ba mẹ đợi con</h4>
+          <p class="stage-dir">(Gần nửa đêm, mâm cơm nguội. MẸ ngồi cạnh cửa mắt đỏ hoe. BA giả vờ sửa chậu mai ngoài sân nhưng liên tục ngóng ra cổng.)</p>
+          <p><strong>BA:</strong> Tại tôi... hồi nhỏ tôi đánh nó nhiều quá. Tôi chỉ... sợ nó hư.</p>
+          <p class="stage-dir">(MINH xuất hiện ở cổng, quỳ xuống khóc: «Ba, mẹ... con xin lỗi. Con ở đây với ba mẹ.» MẸ ôm chầm con khóc nức nở; BA đặt tay run run lên vai con: «Về là tốt rồi con.»)</p>
+
+          <h4>Cảnh 6: Kết</h4>
+          <p class="stage-dir">(Cả nhà ngồi quanh mâm cơm hâm lại, đèn vàng ấm. Nhạc chuyển sang «Trễ giờ cơm». BA đưa Minh bao lì xì đỏ chứa mảnh giấy viết tay: «Ba mẹ thương con.»)</p>
+          <p><strong>NGƯỜI DẪN:</strong> Lúc nhỏ ta sợ ba mẹ đánh. Lớn một chút, ta sợ ba mẹ chửi. Nhưng rồi sẽ có một ngày, ta chỉ còn sợ một điều: không còn ba mẹ để mà sợ nữa. Mùng 2 Tết, hãy về nhà, ngồi xuống bên ba mẹ, nói một lời yêu thương. Đừng đợi đến khi quá trễ.</p>
+
+          <h4>Ghi chú dàn dựng</h4>
+          <p><strong>Đạo cụ:</strong> chổi lông gà, trái bóng, xấp phong bì đỏ, tờ báo, tờ lịch, bộ bài, sổ liên lạc, cây roi mây, bình hoa, balo, điện thoại, ghế đá, bó nhang, bao lì xì có tờ giấy viết tay.<br />
+          <strong>Ánh sáng:</strong> vàng ấm (nhà), xanh lạnh (công viên), vàng mờ (góc hẻm).<br />
+          <strong>Nhạc nền:</strong> «Ba kể con nghe» (cảnh 4 &amp; 5), «Trễ giờ cơm» (cảnh 6). Giữ khoảng lặng cuối cảnh 3 và đầu cảnh 5.</p>
+        </div>
+      </details>
+    </article>
+
+    <!-- PROPOSAL 3: LONG - COSPLAY SHORTS & PLAYING CARDS (DEC 20-21) -->
+    <article class="card stack proposal-card" data-category="long">
+      <div class="proposal-head">
+        <div class="author">
+          <img class="avatar" src="assets/members/05-duong-hoang-long.png" alt="Avatar Long" />
+          <div>
+            <div class="author-name">Long <span style="font-weight: 500; color: var(--muted);">(Dương Hoàng Long)</span></div>
+            <div class="author-meta">20/12 – 21/12/2026</div>
+          </div>
+        </div>
+        <span class="badge badge-purple">🃏 Trang phục / Cosplay</span>
+      </div>
+
+      <h2 class="proposal-title">🃏 Cosplay «Bộ Bài Tây» &amp; «Quần Đùi Tết (Có Túi)»</h2>
+      <p class="proposal-desc">
+        Đề xuất chuẩn bị đồng phục vui cho tiết mục diễn Mùng 2: <strong>Quần Đùi Tết (vải thun gân có túi)</strong> và concept <strong>cả hội mặc đồ bộ bài Tây</strong> (<em>«Gần tết kiếm bài cũ → Làm mấy bộ → Diễn mùng 2»</em>).
+      </p>
+
+      <div class="media-grid">
+        <figure class="media-item" data-lightbox="assets/ideas/long-quan-dui-tet.png" data-caption="Ảnh mẫu Quần Đùi Tết (có túi) — Long gửi 20/12/2026">
+          <img src="assets/ideas/long-quan-dui-tet.png" alt="Quần đùi Tết có túi" />
+          <figcaption class="media-cap">
+            <strong>🩳 Quần Đùi Tết (Có túi)</strong>
+            Ảnh mẫu sản phẩm — Long gửi 20/12
+          </figcaption>
+        </figure>
+
+        <figure class="media-item" data-lightbox="assets/ideas/long-bo-bai-tay.png" data-caption="Concept video cosplay Bộ Bài Tây (@caolamnejjhi, 1:07) — Long gửi 20/12/2026">
+          <img src="assets/ideas/long-bo-bai-tay.png" alt="Video preview cosplay bộ bài Tây" />
+          <figcaption class="media-cap">
+            <strong>🃏 Video concept Bộ Bài Tây (1:07)</strong>
+            TikTok @caolamnejjhi — Long gửi 20/12
+          </figcaption>
+        </figure>
+      </div>
+    </article>
+
+    <!-- CARRIED OVER FROM 2026 -->
+    <section class="card stack proposal-card" data-category="2026">
+      <div class="proposal-head" style="border-bottom: none; padding-bottom: 0;">
+        <div>
+          <h2 class="proposal-title">🏮 Các hạng mục đã làm thành công ở Mùng 2/2026</h2>
+          <p class="proposal-desc">Giữ lại để cân nhắc tiếp tục áp dụng cho năm Đinh Mùi 2027.</p>
+        </div>
+        <span class="badge badge-gold">7 hạng mục</span>
+      </div>
+
+      <div class="idea-list">
+        <div class="idea-row">
+          <span class="idea-avatar-badge">2026</span>
+          <div class="idea-main"><span class="idea-nick">🎆 Pháo hoa đón Tết:</span> Bắn pháo hoa tạo không khí đầu năm (2026 đã chi 850k).</div>
+          <span class="idea-date">Đã làm 2026</span>
+        </div>
+        <div class="idea-row">
+          <span class="idea-avatar-badge">2026</span>
+          <div class="idea-main"><span class="idea-nick">🏆 Quà linh vật vinh danh:</span> Tặng 12 linh vật vinh danh (2026 là 12 con ngựa 470k → 2027 đổi sang Dê Đinh Mùi).</div>
+          <span class="idea-date">Đã làm 2026</span>
+        </div>
+        <div class="idea-row">
+          <span class="idea-avatar-badge">2026</span>
+          <div class="idea-main"><span class="idea-nick">🏅 Bằng khen cho các em nhỏ:</span> Trao bằng khen động viên các em nhỏ học giỏi, ngoan ngoãn dịp đầu năm.</div>
+          <span class="idea-date">Đã làm 2026</span>
+        </div>
+        <div class="idea-row">
+          <span class="idea-avatar-badge">2026</span>
+          <div class="idea-main"><span class="idea-nick">👘 Thi hoá trang / Cosplay:</span> Thi tạo dáng, hoá trang vui có giải thưởng lấy hên đầu năm (2026 đã chi 400k).</div>
+          <span class="idea-date">Đã làm 2026</span>
+        </div>
+        <div class="idea-row">
+          <span class="idea-avatar-badge">2026</span>
+          <div class="idea-main"><span class="idea-nick">🎲 Trò chơi &amp; bốc thăm quà:</span> Đố vui ngày Tết, trò chơi vận động nhẹ &amp; trẻ con bốc thăm nhận quà (2026 đã chi 290k).</div>
+          <span class="idea-date">Đã làm 2026</span>
+        </div>
+        <div class="idea-row">
+          <span class="idea-avatar-badge">2026</span>
+          <div class="idea-main"><span class="idea-nick">🎤 Văn nghệ mở màn → Tự do:</span> 1–2 tiết mục “cây nhà lá vườn” khuấy động rồi nhường mic karaoke tự do.</div>
+          <span class="idea-date">Đã làm 2026</span>
+        </div>
+        <div class="idea-row">
+          <span class="idea-avatar-badge">2026</span>
+          <div class="idea-main"><span class="idea-nick">🏮 Trang trí không gian Tết:</span> Trang trí góc chụp hình &amp; khu vực họp mặt (2026 đã chi 340k).</div>
+          <span class="idea-date">Đã làm 2026</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Lightbox Modal -->
+  <div id="lightbox" class="lightbox hidden" role="dialog" aria-modal="true" aria-label="Xem ảnh phóng to">
+    <button id="lightbox-close" class="lightbox-close" type="button" aria-label="Đóng">×</button>
+    <img id="lightbox-img" src="" alt="" />
+    <div id="lightbox-cap" class="lightbox-cap"></div>
+  </div>
+
+  <script>
+    // Filter buttons
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    const cards = document.querySelectorAll('.proposal-card');
+    filterBtns.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const filter = btn.dataset.filter;
+        filterBtns.forEach((b) => b.classList.toggle('active', b === btn));
+        cards.forEach((card) => {
+          card.classList.toggle('hidden', filter !== 'all' && card.dataset.category !== filter);
+        });
+      });
+    });
+
+    // Lightbox viewer
+    const lightbox = document.getElementById('lightbox');
+    const lbImg = document.getElementById('lightbox-img');
+    const lbCap = document.getElementById('lightbox-cap');
+    document.querySelectorAll('[data-lightbox]').forEach((el) => {
+      el.addEventListener('click', () => {
+        lbImg.src = el.dataset.lightbox;
+        lbImg.alt = el.dataset.caption || '';
+        lbCap.textContent = el.dataset.caption || '';
+        lightbox.classList.remove('hidden');
+      });
+    });
+    const closeLb = () => lightbox.classList.add('hidden');
+    document.getElementById('lightbox-close').addEventListener('click', closeLb);
+    lightbox.addEventListener('click', (e) => { if (e.target === lightbox) closeLb(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLb(); });
+
+    // Export full page PNG
+    const exportBtn = document.getElementById('btn-export-img');
+    exportBtn.addEventListener('click', async () => {
+      if (typeof window.htmlToImage === 'undefined') {
+        exportBtn.textContent = '⚠️ Đang tải thư viện...';
+        setTimeout(() => { exportBtn.textContent = '📸 Xuất ảnh'; }, 2000);
+        return;
+      }
+      const prevScrollY = window.scrollY;
+      exportBtn.disabled = true;
+      exportBtn.textContent = '⏳ Đang xuất...';
+      document.body.classList.add('is-exporting');
+      try {
+        window.scrollTo(0, 0);
+        await new Promise((r) => requestAnimationFrame(() => requestAnimationFrame(r)));
+        const dataUrl = await window.htmlToImage.toPng(document.body, {
+          backgroundColor: '#f8fafc',
+          pixelRatio: 2,
+          width: document.documentElement.scrollWidth,
+          height: document.body.scrollHeight,
+          filter: (node) => node.id !== 'btn-export-img' && node.id !== 'lightbox'
+        });
+        const link = document.createElement('a');
+        link.download = 'mung2-2027-y-tuong.png';
+        link.href = dataUrl;
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        exportBtn.textContent = '✅ Đã tải ảnh';
+        setTimeout(() => { exportBtn.textContent = '📸 Xuất ảnh'; }, 2200);
+      } catch (err) {
+        console.error('Export PNG failed:', err);
+        exportBtn.textContent = '⚠️ Lỗi xuất ảnh';
+        setTimeout(() => { exportBtn.textContent = '📸 Xuất ảnh'; }, 2500);
+      } finally {
+        document.body.classList.remove('is-exporting');
+        window.scrollTo(0, prevScrollY);
+        exportBtn.disabled = false;
+      }
+    });
+  </script>
+</body>
+</html>
