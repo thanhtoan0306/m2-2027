@@ -309,11 +309,23 @@
     }
     .media-item img {
       width: 100%;
-      height: 320px;
+      height: 300px;
       object-fit: cover;
       object-position: center top;
       display: block;
       background: #0f172a;
+    }
+    .media-item.is-wide {
+      grid-column: span 2;
+    }
+    .media-item.is-wide img {
+      height: 300px;
+      object-fit: contain;
+      background: #0f172a;
+    }
+    @media (max-width: 640px) {
+      .media-item.is-wide { grid-column: span 1; }
+      .media-item.is-wide img { height: 220px; }
     }
     .media-cap {
       padding: 10px 12px;
@@ -368,6 +380,22 @@
       font-size: 12px;
       color: var(--muted);
     }
+
+    /* Video Note Box (lightweight, no heavy video files) */
+    .video-note {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 15px;
+      border-radius: 12px;
+      background: var(--surface-alt);
+      border: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--muted);
+    }
+    .video-note strong { color: var(--text); }
 
     /* Inline Script Reader */
     details.script-reader {
@@ -534,15 +562,16 @@
       <div class="hero-head">
         <div>
           <h1>💡 Tổng hợp Ý Tưởng, Ảnh Mẫu &amp; File Đề Xuất (2027)</h1>
-          <p>Cập nhật từ nhóm Messenger <strong>ĐẠI GIA ĐÌNH NHỎ</strong> đến <strong>24/12/2026</strong> · Bấm vào ảnh để phóng to hoặc tải/đọc trực tiếp file kịch bản.</p>
+          <p>Cập nhật từ nhóm Messenger <strong>ĐẠI GIA ĐÌNH NHỎ</strong> đến <strong>24/12/2026 (12:47 PM)</strong> · Bấm vào ảnh để phóng to hoặc tải/đọc trực tiếp file kịch bản.</p>
         </div>
-        <span class="badge badge-gold">3 cụm đề xuất · 3 ảnh mẫu · 1 file .docx</span>
+        <span class="badge badge-gold">4 cụm đề xuất · 5 ảnh · 1 file .docx · ghi chú video</span>
       </div>
 
       <div class="filter-bar" role="group" aria-label="Lọc theo thành viên">
         <button class="filter-btn active" data-filter="all" type="button">Tất cả</button>
-        <button class="filter-btn" data-filter="long" type="button">🎤 Long (Dương Hoàng Long)</button>
-        <button class="filter-btn" data-filter="nam" type="button">🎭 Nam (Nam Dương)</button>
+        <button class="filter-btn" data-filter="long" type="button">🎤 Long</button>
+        <button class="filter-btn" data-filter="nam" type="button">🎭 Nam (Kịch)</button>
+        <button class="filter-btn" data-filter="stage" type="button">🎪 Tiết mục &amp; Sân khấu</button>
         <button class="filter-btn" data-filter="2026" type="button">🏮 Kế thừa từ 2026</button>
       </div>
     </section>
@@ -566,10 +595,18 @@
       </p>
 
       <div class="media-grid">
+        <figure class="media-item is-wide" data-lightbox="assets/ideas/poster-nhac-hoi-cho-2027.jpg" data-caption="Bản nháp Poster Nhạc Hội Chợ Mùng 2 Tết Đinh Mùi 2027 — Đủ mặt 7 anh em BTC (Toàn gửi 24/12 · 12:41 PM)">
+          <img src="assets/ideas/poster-nhac-hoi-cho-2027.jpg" alt="Bản nháp Poster Nhạc Hội Chợ Mùng 2 Tết 2027" />
+          <figcaption class="media-cap">
+            <strong>🎪 Poster nháp «Nhạc Hội Chợ Mùng 2 Tết 2027» (7 anh em)</strong>
+            Toàn gửi 24/12 (12:41 PM) · Anh em có ảnh ngầu hơn cứ gửi để thay lại!
+          </figcaption>
+        </figure>
+
         <figure class="media-item" data-lightbox="assets/ideas/long-poster-hoi-cho.png" data-caption="Ảnh mẫu Poster Hội Chợ Thương Mại Ca Sĩ — Long đề xuất (24/12/2026)">
           <img src="assets/ideas/long-poster-hoi-cho.png" alt="Poster hội chợ mẫu do Long đề xuất" />
           <figcaption class="media-cap">
-            <strong>🖼️ Poster hội chợ mẫu</strong>
+            <strong>🖼️ Poster hội chợ mẫu gốc</strong>
             Long gửi 24/12 · «Làm poster dị nè, gắn hình anh em mình lên»
           </figcaption>
         </figure>
@@ -591,12 +628,26 @@
 
       <h2 class="proposal-title">🎭 Kịch ngắn Mùng 2 Tết: «VỀ NHÀ» (~12 phút · 6 cảnh)</h2>
       <p class="proposal-desc">
-        Vở kịch ngắn chủ đề gia đình — <strong>mở đầu bằng tiếng cười, kết bằng nước mắt</strong>. Nam đã gửi bản thảo hoàn chỉnh kèm ghi chú đạo cụ, ánh sáng, nhạc nền (<em>«Ba kể con nghe»</em> &amp; <em>«Trễ giờ cơm»</em>). Thanh Toản thả tim &amp; ủng hộ nhiệt tình.
+        Vở kịch ngắn chủ đề gia đình — <strong>mở đầu bằng tiếng cười, kết bằng nước mắt</strong>. Nam đã gửi bản thảo hoàn chỉnh kèm ghi chú đạo cụ, ánh sáng, nhạc nền (<em>«Ba kể con nghe»</em> &amp; <em>«Trễ giờ cơm»</em>).
       </p>
+      <ul style="padding-left: 18px; font-size: 13.5px; color: var(--muted); display: flex; flex-direction: column; gap: 4px;">
+        <li><strong style="color: var(--text);">Cập nhật từ Nam (12:06 PM):</strong> Thêm cảnh văn nghệ trường cho <strong>«Khoaitay Galaxy»</strong> lên diễn trước cảnh đánh bài, vừa vui vừa có thời gian chuẩn bị đạo cụ.</li>
+        <li><strong style="color: var(--text);">Đề xuất từ Kiệt &amp; Toàn (12:08 – 12:10 PM):</strong> Có thể <strong>quay sẵn kịch bản thành video</strong> (anh em tự đóng) rồi <strong>chiếu lên TV</strong> hôm Mùng 2 — dùng storyboard 30 khung hình quay theo từng bước.</li>
+      </ul>
 
       <blockquote class="quote">
         “Lúc nhỏ thì sợ ba mẹ đánh, lớn lên 1 tí thì sợ ba mẹ chửi, tới những tuổi này thì sợ ba mẹ mất.”
       </blockquote>
+
+      <div class="media-grid">
+        <figure class="media-item is-wide" data-lightbox="assets/ideas/storyboard-ve-nha.png" data-caption="Storyboard 30 khung hình tóm tắt kịch bản «VỀ NHÀ» — Toàn dựng (24/12/2026 · 12:05 PM)">
+          <img src="assets/ideas/storyboard-ve-nha.png" alt="Storyboard 30 khung hình kịch bản Về Nhà" />
+          <figcaption class="media-cap">
+            <strong>🎬 Storyboard 30 khung hình kịch bản «VỀ NHÀ»</strong>
+            Toàn gửi 24/12 (12:05 PM) · Bấm để phóng to đọc từng khung cảnh
+          </figcaption>
+        </figure>
+      </div>
 
       <div>
         <div style="font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.04em; color: var(--muted); margin-bottom: 8px;">Phân vai dự kiến trong kịch bản</div>
@@ -675,7 +726,50 @@
       </details>
     </article>
 
-    <!-- PROPOSAL 3: LONG - COSPLAY SHORTS & PLAYING CARDS (DEC 20-21) -->
+    <!-- PROPOSAL 3: STAGE ACTS, LÔ TÔ, LIGHTING & AFTER-CREDIT (DEC 24 12:07 - 12:47 PM) -->
+    <article class="card stack proposal-card" data-category="stage">
+      <div class="proposal-head">
+        <div class="author">
+          <img class="avatar" src="assets/members/01-anh-kiet.png" alt="Avatar Kiệt" />
+          <div>
+            <div class="author-name">Long · Kiệt · Toàn · Kim Ngân</div>
+            <div class="author-meta">Thứ Năm, 24/12/2026 · 12:07 – 12:47 PM</div>
+          </div>
+        </div>
+        <span class="badge badge-green">🎪 Tiết mục &amp; Sân khấu</span>
+      </div>
+
+      <h2 class="proposal-title">🎪 Tiết mục Hài/Văn nghệ, Hô Lô Tô, Đèn Sân Khấu &amp; After-Credit</h2>
+      <ul style="padding-left: 18px; font-size: 14px; color: var(--muted); display: flex; flex-direction: column; gap: 6px;">
+        <li><strong style="color: var(--text);">🕺 Long &amp; Kim Ngân — Tiết mục «Anh 3 Ngọc Kê»:</strong> Tập múa kiểu Ngọc Sơn, mặc <strong>áo vest lấp lánh + tóc giả hài</strong> (Ngân gợi ý thuê vest trước Tết &amp; hỏi mượn <strong>bộ tóc giả có nón của Cô 10</strong> 😆).</li>
+        <li><strong style="color: var(--text);">🤸 Long — Xiếc hài «Sa Cơ – Thất Nghiệp»:</strong> Nhái cặp Quốc Cơ – Quốc Nghiệp mở màn gây cười · Link TikTok tham khảo: <a href="https://vt.tiktok.com/ZSGERTJnh/" target="_blank" rel="noopener noreferrer" style="color: var(--blue);">vt.tiktok.com/ZSGERTJnh ↗</a></li>
+        <li><strong style="color: var(--text);">🎤 Toàn — Khuấy động đầu show &amp; Đèn sân khấu:</strong> MC + ca sĩ cosplay bựa mở màn, nhắc sớm mấy cháu tập múa; mượn <strong>đèn pha nhà Chú 10</strong> rọi sân khấu (tắt bớt đèn xung quanh; ghi nhận góp ý anh Win về bục sân khấu để không bị bàn che chân).</li>
+        <li><strong style="color: var(--text);">🎱 Kiệt — Hô Lô Tô &amp; Background hội chợ:</strong> Đề xuất thêm phần <strong>hô Lô Tô</strong> đầu năm và dựng phông nền đúng chất hội chợ.</li>
+      </ul>
+
+      <div class="media-grid">
+        <figure class="media-item" data-lightbox="assets/ideas/toan-mc-cosplay.png" data-caption="Ảnh tham khảo MC & ca sĩ cosplay bựa khuấy động đầu show — Toàn gửi 24/12/2026 (12:11 PM)">
+          <img src="assets/ideas/toan-mc-cosplay.png" alt="Tham khảo MC cosplay khuấy động đầu show" />
+          <figcaption class="media-cap">
+            <strong>🎤 Tham khảo MC &amp; Ca sĩ cosplay đầu show</strong>
+            Toàn gửi 24/12 (12:11 PM) · Khuấy động không khí hội chợ
+          </figcaption>
+        </figure>
+      </div>
+
+      <div class="stack" style="gap: 8px;">
+        <div class="video-note">
+          <span>🎬 <strong>Video tham khảo từ Long (24/12):</strong> 3 clip gửi trong nhóm Messenger — <code>5:13</code> (background hội chợ, Long diễn được), <code>5:12</code> (tiết mục văn nghệ), <code>0:31</code> (clip ngắn).</span>
+          <span class="badge badge-purple">Ghi chú video</span>
+        </div>
+        <div class="video-note">
+          <span>🎬 <strong>Video nháp After-Credit (Toàn dựng, 24/12 · 12:45–12:47 PM):</strong> 2 bản dài <code>0:42</code> kết chương trình — bản nền đen &amp; bản nền đỏ đèn lồng hoa mai (<em>«ĐẠI GIA ĐÌNH NHỎ · Cảm ơn cả nhà · Mùng 2 Tết Đinh Mùi 2027»</em>).</span>
+          <span class="badge badge-purple">Ghi chú video</span>
+        </div>
+      </div>
+    </article>
+
+    <!-- PROPOSAL 4: LONG - COSPLAY SHORTS & PLAYING CARDS (DEC 20-21) -->
     <article class="card stack proposal-card" data-category="long">
       <div class="proposal-head">
         <div class="author">
@@ -701,14 +795,11 @@
             Ảnh mẫu sản phẩm — Long gửi 20/12
           </figcaption>
         </figure>
+      </div>
 
-        <figure class="media-item" data-lightbox="assets/ideas/long-bo-bai-tay.png" data-caption="Concept video cosplay Bộ Bài Tây (@caolamnejjhi, 1:07) — Long gửi 20/12/2026">
-          <img src="assets/ideas/long-bo-bai-tay.png" alt="Video preview cosplay bộ bài Tây" />
-          <figcaption class="media-cap">
-            <strong>🃏 Video concept Bộ Bài Tây (1:07)</strong>
-            TikTok @caolamnejjhi — Long gửi 20/12
-          </figcaption>
-        </figure>
+      <div class="video-note">
+        <span>🎬 <strong>Video tham khảo (1:07):</strong> Concept cosplay <strong>Bộ Bài Tây</strong> (<em>«Khi gia đình Crush nói đang thiếu 1 tay wánh bài»</em> — TikTok <code>@caolamnejjhi</code>, Long gửi trong nhóm Messenger ngày 20/12/2026).</span>
+        <span class="badge badge-purple">Chỉ ghi chú · không nhúng video nặng</span>
       </div>
     </article>
 
